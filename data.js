@@ -307,11 +307,12 @@ const DMK_CHAR_TOKENS = {
   "Huey": { "tokens": ["A Found Coin", "Huey's Rocket Toy", "Huey Ears Hat"], "levels": [{ "level": 1, "quantities": [20, 20, 20] }, { "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 20, 20] }, { "level": 8, "quantities": [70, 25, 25] }, { "level": 9, "quantities": [80, 30, 30] }, { "level": 10, "quantities": [100, 40, 40] }] },
   "Louie": { "tokens": ["A Found Coin", "Louie's Toy Car", "Louie Ears Hat"], "levels": [{ "level": 1, "quantities": [60, 12, 12] }, { "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 8, 8] }, { "level": 6, "quantities": [50, 12, 12] }, { "level": 7, "quantities": [60, 16, 16] }, { "level": 8, "quantities": [70, 20, 20] }, { "level": 9, "quantities": [80, 25, 25] }, { "level": 10, "quantities": [100, 30, 30] }] },
   "Scrooge McDuck": { "tokens": ["A Found Coin", "Scrooge McDuck's Piggy Bank", "Scrooge McDuck Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 20, 20] }, { "level": 8, "quantities": [70, 25, 25] }, { "level": 9, "quantities": [80, 30, 30] }, { "level": 10, "quantities": [100, 40, 35] }] },
-  "Webby": { "tokens": ["A Found Coin", "Webby's Doll", "Webby Ears Hat"], "levels": [{ "level": 1, "quantities": [60, 12, 10] }, { "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 8, 8] }, { "level": 6, "quantities": [50, 12, 12] }, { "level": 7, "quantities": [60, 16, 16] }, { "level": 8, "quantities": [70, 20, 20] }, { "level": 9, "quantities": [80, 25, 25] }, { "level": 10, "quantities": [100, 30, 30] }] },
+  "Webby": { "tokens": ["A Found Coin", "Webby's Doll", "Webby Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [35, 10, 10] }, { "level": 6, "quantities": [40, 15, 15] }, { "level": 7, "quantities": [60, 25, 20] }, { "level": 8, "quantities": [70, 35, 25] }, { "level": 9, "quantities": [80, 50, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
   //Disney Parks
   "Figment": { "tokens": ["Enchanted Key", "Figment's Paintbrush", "Figment Ears Hat"], "levels": [{ "level": 1, "quantities": [75, 60, 40] }, { "level": 2, "quantities": [5, 3, 2] }, { "level": 3, "quantities": [10, 8, 3] }, { "level": 4, "quantities": [20, 12, 5] }, { "level": 5, "quantities": [35, 20, 10] }, { "level": 6, "quantities": [40, 27, 15] }, { "level": 7, "quantities": [60, 35, 20] }, { "level": 8, "quantities": [70, 45, 25] }, { "level": 9, "quantities": [80, 55, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
   "Orange Bird": { "tokens": ["Enchanted Key", "Orange Bird's Citrus Slice", "Orange Bird Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [35, 10, 10] }, { "level": 6, "quantities": [40, 15, 15] }, { "level": 7, "quantities": [60, 25, 20] }, { "level": 8, "quantities": [70, 35, 25] }, { "level": 9, "quantities": [80, 50, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
   "Spike the Bee": { "tokens": ["Enchanted Key", "Spike's Honeycomb", "Spike Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [35, 10, 10] }, { "level": 6, "quantities": [40, 15, 15] }, { "level": 7, "quantities": [60, 25, 20] }, { "level": 8, "quantities": [70, 35, 25] }, { "level": 9, "quantities": [80, 50, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
+  "The Abominable Snowman": { "tokens": ["Enchanted Key", "Bobsled", "The Abominable Snowman Ears Hat"], "levels": [{ "level": 1, "quantities": [50, 40, 30] }, { "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [35, 10, 10] }, { "level": 6, "quantities": [40, 15, 15] }, { "level": 7, "quantities": [60, 25, 20] }, { "level": 8, "quantities": [70, 35, 25] }, { "level": 9, "quantities": [80, 50, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
   //Pocahontas
   "Meeko": { "tokens": ["Leaves", "Raspberries", "Meeko Ears Hat"], "levels": [{ "level": 1, "quantities": [60, 40, 20] }, { "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 8] }, { "level": 6, "quantities": [50, 15, 12] }, { "level": 7, "quantities": [60, 20, 16] }, { "level": 8, "quantities": [70, 25, 20] }, { "level": 9, "quantities": [80, 30, 25] }, { "level": 10, "quantities": [100, 40, 30] }] },
   "Percy": { "tokens": ["Leaves", "Percy's Pillow", "Percy Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 25] }, { "level": 8, "quantities": [70, 35, 35] }, { "level": 9, "quantities": [80, 50, 50] }, { "level": 10, "quantities": [100, 65, 65] }] },
@@ -9066,6 +9067,18 @@ const DMK_TOKEN_ACTIVITIES = {
     { "char": "Pete", "activity": "My Turf!", "char_level": "Level 9", "time": "16h" },
     { "char": "Mickey Mouse", "activity": "Visit Donald's Boat", "char_level": "Level 10", "time": "24h" },
     { "char": "Mickey and Minnie's Runaway Railway", "activity": "Admiring the Scenery", "char_level": "Level 2", "time": "8h" }
+  ],
+  "Bobsled": [
+    { "char": "Figment", "activity": "Spin and Twirl", "char_level": "Level 6", "time": "8h" },
+    { "char": "Mike Wazowski", "activity": "Canister Juggling ", "char_level": "Level 10", "time": "12h" },
+    { "char": "Pete", "activity": "Go to Donald's Boat", "char_level": "Level 10", "time": "12h" },
+    { "char": "Magic on Ice", "activity": "Sharpening Skate Blades", "char_level": "Level 2", "time": "8h" }
+  ],
+  "The Abominable Snowman Ears Hat": [
+     { "char": "Henry J. Waternoose", "activity": "Claim Your Favorite Seat", "char_level": "Level 6", "time": "8h" },
+    { "char": "Fungus", "activity": "Try the Dish of the Day", "char_level": "Level 5", "time": "12h" },
+    { "char": "Spike the Bee", "activity": "Relax on Leaves", "char_level": "Level 10", "time": "12h" },
+    { "char": "Magic on Ice", "activity": "Sharpening Skate Blades", "char_level": "Level 3", "time": "8h" }
   ]
 };
 
@@ -9313,7 +9326,7 @@ const DMK_ENCHANTMENTS = [
   { "collection": "Cars", "name": "Piston Cup Speedway", "base_token": "Jackson Storm's Emblem", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "Jackson Storm Ears Hat", "cost": 80, "total": 160 }, { "level": 2, "token": "Maddy's Fan Flag", "cost": 40, "total": 200 }, { "level": 3, "token": "Maddy McGear Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "Cruz Ramirez's Headset", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
   { "collection": "Monsters, Inc.", "name": "Scary Maze", "base_token": "Art's Dream Journal", "base_cost": "60", "timing": "Every 6h", "levels": [{ "level": 1, "token": "Squishy's Photo Camera", "cost": 60, "total": 120 }, { "level": 2, "token": "Don Carlton's Business Card Fan", "cost": 30, "total": 150 }, { "level": 3, "token": "Dean Hardscrabble's Stone Bust", "cost": 30, "total": 180 }, { "level": 4, "token": "", "cost": 30, "total": 210 }, { "level": 5, "token": "Two Drop Chances Token", "cost": 30, "total": 240 }] },
   { "collection": "Monsters, Inc.", "name": "Monsters University Library", "base_token": "Art Ears Hat", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "Squishy Ears Hat", "cost": 80, "total": 160 }, { "level": 2, "token": "Don Carlton Ears Hat", "cost": 40, "total": 200 }, { "level": 3, "token": "Dean Hardscrabble Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
-  { "collection": "Mickey and Friends", "name": "Mickey and Minnie's Runaway Railway", "base_token": "Fifi's Bow", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "", "cost": 80, "total": 160 }, { "level": 2, "token": "Fifi Ears Hat", "cost": 40, "total": 200 }, { "level": 3, "token": "", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] }
+  { "collection": "Disney Parks", "name": "Magic on Ice", "base_token": "", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "", "cost": 80, "total": 160 }, { "level": 2, "token": "Bobsled", "cost": 40, "total": 200 }, { "level": 3, "token": "The Abominable Snowman Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] }
 ];
 
 // This object maps each token to the attractions that can drop it, along with the collection, enchant level, timing, and cost of each source.
@@ -10206,7 +10219,9 @@ const TOKEN_SOURCES = {
   "Squishy's Photo Camera": [{ "attraction": "Scary Maze", "collection": "Monsters, Inc.", "enchant_level": 1, "timing": "Every 6h", "cost": 60 }],
   "Squishy Ears Hat": [{ "attraction": "Monsters University Library", "collection": "Monsters, Inc.", "enchant_level": 1, "timing": "Every 8h", "cost": 80 }],
   "Fifi's Bow": [{ "attraction": "Mickey and Minnie's Runaway Railway", "collection": "Mickey and Friends", "enchant_level": 0, "timing": "Every 8h", "cost": 80 }],
-  "Fifi Ears Hat": [{ "attraction": "Mickey and Minnie's Runaway Railway", "collection": "Mickey and Friends", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }]
+  "Fifi Ears Hat": [{ "attraction": "Mickey and Minnie's Runaway Railway", "collection": "Mickey and Friends", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }],
+  "Bobsled": [{ "attraction": "Magic on Ice", "collection": "Disney Parks", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }],
+  "The Abominable Snowman Ears Hat": [{ "attraction": "Magic on Ice", "collection": "Disney Parks", "enchant_level": 3, "timing": "Every 8h", "cost": 80 }]
 };
 
 // ============ CHARACTER DATABASE ============
@@ -10478,9 +10493,9 @@ const DMK_ATTRACTIONS = [
   { id: 'attr_261', name: 'Ocean Monster Tube Rush', collection: 'Moana', emoji: '🧚', elixir: false, size: '10x10', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
   { id: 'attr_262', name: 'The Great Treehouse', collection: 'Cars', emoji: '🧚', elixir: false, size: '13x11', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
   { id: 'attr_263', name: 'Mickey and Minnie\'s Runaway Railway', collection: 'Mickey and Friends', emoji: '🧚', elixir: false, size: '8x8', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
-  //TODO: Check exact size
-  { id: 'attr_264', name: 'Monsters University Library', collection: 'Monsters, Inc.', emoji: '🧚', elixir: false, size: '8x8', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
-  { id: 'attr_265', name: 'Scary Maze', collection: 'Monsters, Inc.', emoji: '🧚', elixir: false, size: '8x8', rewardTime: '6h', rewardMagic: 60, magicPerHour: 10.0 }
+  { id: 'attr_264', name: 'Monsters University Library', collection: 'Monsters, Inc.', emoji: '🧚', elixir: false, size: '10x10', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
+  { id: 'attr_265', name: 'Scary Maze', collection: 'Monsters, Inc.', emoji: '🧚', elixir: false, size: '8x8', rewardTime: '6h', rewardMagic: 60, magicPerHour: 10.0 },
+  { id: 'attr_266', name: 'Magic on Ice', collection: 'Disney Parks', emoji: '🧚', elixir: false, size: '11x10', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 }
 ];
 
 //Consessions
@@ -10760,7 +10775,11 @@ const DMK_CONCESSIONS_DATA = [
   { "collection": "Cars", "name": "Trucker Hat Stand", "category": "Headwear Stand", "exchange_rate": "8125", "elixir": "1625", "time": "8h", "xp": "3", "magic": "80", "magic_per_hour": "10.00" },
   { "collection": "Cars", "name": "Racer's Ice Cream Stand", "category": "Food Stand", "exchange_rate": "12000", "elixir": "1000", "time": "2h", "xp": "3", "magic": "15", "magic_per_hour": "7.50" },
   { "collection": "Moana", "name": "Kakamora Plush Stand", "category": "Souvenir Stand", "exchange_rate": "8125", "elixir": "1625", "time": "16h", "xp": "3", "magic": "165", "magic_per_hour": "10.31" },
-  { "collection": "Disney Parks", "name": "D23 Sorcerer Hat Stand", "category": "Headwear Stand", "exchange_rate": "6375", "elixir": "2125", "time": "12h", "xp": "3", "magic": "140", "magic_per_hour": "11.67" }
+  { "collection": "Disney Parks", "name": "D23 Sorcerer Hat Stand", "category": "Headwear Stand", "exchange_rate": "6375", "elixir": "2125", "time": "12h", "xp": "3", "magic": "140", "magic_per_hour": "11.67" },
+  { "collection": "Disney Parks", "name": "Ice Wand Stand", "category": "Souvenir Stand", "exchange_rate": "8125", "elixir": "1625", "time": "16h", "xp": "3", "magic": "165", "magic_per_hour": "10.31" },
+  { "collection": "Disney Parks", "name": "Rainbow Ice Cream Stand", "category": "Food Stand", "exchange_rate": "10000", "elixir": "1250", "time": "4h", "xp": "3", "magic": "35", "magic_per_hour": "10.31" },
+  { "collection": "Nightmare Before Christmas", "name": "Sally Cookie Stand", "category": "Food Stand", "exchange_rate": "8125", "elixir": "1625", "time": "6h", "xp": "3", "magic": "60", "magic_per_hour": "10.00" },
+  { "collection": "The Emperor's New Groove", "name": "Yzma's Potion Sipper Stand", "category": "Drink Stand", "exchange_rate": "10000", "elixir": "1250", "time": "8h", "xp": "3", "magic": "70", "magic_per_hour": "7.50" }
 ];
 
 // Categories: Trophy | Greenery | Monument | Scenery | Amenity
@@ -11028,14 +11047,25 @@ const DMK_DECORATIONS = [
   { name: "Pumpkin Coach Topiary", category: "Greenery", collection: "Cinderella", size: "4×5", emoji: "🌿", rarity: "Epic", elixir: 625 },
   { name: "Cinderella Statue", category: "Monument", collection: "Cinderella", size: "5×5", emoji: "🗿", rarity: "Epic", elixir: 625 },
   { name: "Toy Story Gold Trophy", category: "Trophy", collection: "Toy Story", size: "3×3", emoji: "🏆", rarity: "Legendary", elixir: 1250 },
-  // TODO :check size of the following, and update if needed
-  { name: "Stanley Statue", category: "Monument", collection: "Cars", size: "3×3", emoji: "🗿", rarity: "Epic", elixir: 625 },
+  { name: "Stanley Statue", category: "Monument", collection: "Cars", size: "4×6", emoji: "🗿", rarity: "Epic", elixir: 625 },
   { name: "Flo's V8 Cafe Neon Sign", category: "Amenity", collection: "Cars", size: "3×3", emoji: "🪑", rarity: "Common", elixir: 75 },
   { name: "Route 66 Cactus", category: "Greenery", collection: "Cars", size: "3×3", emoji: "🌿", rarity: "Uncommon", elixir: 150 },
   { name: "Mickey Mouse Soccer Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Epic", elixir: 625 },
   { name: "Kakamora Mural", category: "Scenery", collection: "Moana", size: "5×5", emoji: "🏞️", rarity: "Rare", elixir: 300 },
   { name: "Wishing Well", category: "Scenery", collection: "Disney Parks", size: "5×5", emoji: "🏞️", rarity: "Rare", elixir: 300 },
   { name: "Monsters, Inc. Gold Trophy", category: "Trophy", collection: "Monsters, Inc.", size: "3×3", emoji: "🏆", rarity: "Legendary", elixir: 1250 },
+  { name: "Ice Skate Monument", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Epic", elixir: 625 },
+  { name: "Mickey Mouse Majestic Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Legendary", elixir: 5700 },
+  { name: "Minnie Mouse Majestic Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Legendary", elixir: 5700 },
+  { name: "Daisy Duck Majestic Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Legendary", elixir: 5700 },
+  { name: "Donald Duck Majestic Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Legendary", elixir: 5700 },
+  { name: "Pluto Majestic Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Legendary", elixir: 5700 },
+  { name: "Goofy Majestic Statue", category: "Monument", collection: "Disney Parks", size: "3×3", emoji: "🗿", rarity: "Legendary", elixir: 5700 },
+  { name: "Majestic Bench", category: "Amenity", collection: "Disney Parks", size: "4×3", emoji: "🪑", rarity: "Legendary", elixir: 1650 },
+  { name: "Majestic Streetlight", category: "Amenity", collection: "Disney Parks", size: "3×3", emoji: "🪑", rarity: "Legendary", elixir: 1650 },
+  { name: "Maleficent's Throne", category: "Amenity", collection: "Sleeping Beauty", size: "3×3", emoji: "🪑", rarity: "Common", elixir: 75 },
+  { name: "Spooky Pumpkin Pole", category: "Greenery", collection: "Nightmare Before Christmas", size: "3×3", emoji: "🌿", rarity: "Uncommon", elixir: 150 },
+  { name: "The Black Cauldron Pedestal", category: "Monument", collection: "The Black Cauldron", size: "3×3", emoji: "🗿", rarity: "Epic", elixir: 625 }
 ];
 
 // Characters are listed as [name, collection, type (s = support, p = premium, e = event), emoji]
@@ -11468,6 +11498,7 @@ const DMK_CHARS = [
   ["Orange Bird", "Disney Parks", "e", "🍊"],
   ["Figment", "Disney Parks", "p", "🐉"],
   ["Spike the Bee", "Disney Parks", "e", "🐝"],
+  ["The Abominable Snowman", "Disney Parks", "e", "❄️"],
   // The Fox and the Hound
   ["Tod", "The Fox and the Hound", "e", "🦊"],
   ["Copper", "The Fox and the Hound", "e", "🐕"],
@@ -12230,7 +12261,8 @@ const CHAR_URLS = {
   'Dean Hardscrabble': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/3/33/Cp-dean_hardscrabble.png/revision/latest?cb=20260908215047',
   'Don Carlton': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/b/b3/Cp-don_carlton.png/revision/latest?cb=20260908215048',
   'Squishy': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/4/41/Cp-squishy.png/revision/latest?cb=20260909223622',
-  'Fifi': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/a/a3/Cp-fifi.png/revision/latest?cb=20260909223611'
+  'Fifi': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/a/a3/Cp-fifi.png/revision/latest?cb=20260909223611',
+  'The Abominable Snowman': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/4/4e/Cp-the_abominable_snowman.png/revision/latest?cb=20261008083102'
 };
 
 // DMK costumes data
@@ -12288,6 +12320,7 @@ const DMK_COSTUMES = [
   { char: 'Mickey Mouse', collection: 'Mickey and Friends', costume: 'Spring' },
   { char: 'Mickey Mouse', collection: 'Mickey and Friends', costume: 'Tuxedo' },
   { char: 'Mickey Mouse', collection: 'Mickey and Friends', costume: 'WDW 50th Anniversary' },
+  { char: 'Mickey Mouse', collection: 'Mickey and Friends', costume: 'Skating Star' },
   { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'Classic' },
   { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'Disney 100th Anniversary' },
   { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'Halloween' },
@@ -12297,6 +12330,7 @@ const DMK_COSTUMES = [
   { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'Pirate' },
   { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'Spring' },
   { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'WDW 50th Anniversary' },
+  { char: 'Minnie Mouse', collection: 'Mickey and Friends', costume: 'Skating Star' },
   { char: 'Horace', collection: 'Mickey and Friends', costume: 'Band Uniform' },
   { char: 'Pete', collection: 'Mickey and Friends', costume: 'Classic' },
   { char: 'Pluto', collection: 'Mickey and Friends', costume: 'Lunar' },
@@ -14539,5 +14573,7 @@ const TOKEN_RARITY = {
   "Squishy's Photo Camera": "uncommon",
   "Squishy Ears Hat": "rare",
   "Fifi's Bow": "epic",
-  "Fifi Ears Hat": "legendary"
+  "Fifi Ears Hat": "legendary",
+  "Bobsled": "epic",
+  "The Abominable Snowman Ears Hat": "legendary"
 };
