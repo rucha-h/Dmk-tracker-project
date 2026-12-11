@@ -367,6 +367,9 @@ const DMK_CHAR_TOKENS = {
   "Olaf": { "tokens": ["Snowflake", "Carrot Nose", "Olaf Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 1, 1] }, { "level": 3, "quantities": [10, 3, 2] }, { "level": 4, "quantities": [20, 5, 3] }, { "level": 5, "quantities": [40, 7, 4] }, { "level": 6, "quantities": [50, 10, 6] }, { "level": 7, "quantities": [60, 13, 8] }, { "level": 8, "quantities": [70, 16, 10] }, { "level": 9, "quantities": [80, 20, 15] }, { "level": 10, "quantities": [100, 25, 20] }] },
   "Ryder": { "tokens": ["Snowflake", "Ryder's Reindeer Rope", "Ryder Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 20, 20] }, { "level": 8, "quantities": [70, 25, 25] }, { "level": 9, "quantities": [80, 30, 30] }, { "level": 10, "quantities": [100, 40, 40] }] },
   "Sven": { "tokens": ["Snowflake", "Sven's Medallion", "Sven Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 4, 4] }, { "level": 5, "quantities": [40, 6, 6] }, { "level": 6, "quantities": [50, 8, 8] }, { "level": 7, "quantities": [60, 10, 10] }, { "level": 8, "quantities": [70, 13, 13] }, { "level": 9, "quantities": [80, 16, 16] }, { "level": 10, "quantities": [100, 20, 20] }] },
+  "Duke of Weselton": { "tokens": ["Snowflake", "Duke of Weselton's Medal Set", "Duke of Weselton Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 5, 2] }, { "level": 3, "quantities": [10, 10, 3] }, { "level": 4, "quantities": [20, 20, 5] }, { "level": 5, "quantities": [40, 40, 10] }, { "level": 6, "quantities": [50, 50, 15] }, { "level": 7, "quantities": [60, 60, 25] }, { "level": 8, "quantities": [70, 70, 35] }, { "level": 9, "quantities": [80, 80, 50] }, { "level": 10, "quantities": [100, 100, 65] }] },
+  "Grand Pabbie": { "tokens": ["Snowflake", "Grand Pabbie's Crystals", "Grand Pabbie Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 20] }, { "level": 8, "quantities": [70, 35, 25] }, { "level": 9, "quantities": [80, 50, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
+  "Oaken": { "tokens": ["Snowflake", "Oaken's Wool Cap", "Oaken Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 5, 5] }, { "level": 3, "quantities": [10, 10, 10] }, { "level": 4, "quantities": [20, 20, 20] }, { "level": 5, "quantities": [40, 40, 40] }, { "level": 6, "quantities": [50, 50, 50] }, { "level": 7, "quantities": [60, 60, 60] }, { "level": 8, "quantities": [70, 70, 70] }, { "level": 9, "quantities": [80, 80, 80] }, { "level": 10, "quantities": [100, 100, 100] }] },
   //Mulan
   "Chien-Po": { "tokens": ["Discipline & Strength", "Chien-Po's Bucket of Water", "Chien-Po Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 25] }, { "level": 8, "quantities": [70, 35, 35] }, { "level": 9, "quantities": [80, 50, 50] }, { "level": 10, "quantities": [100, 65, 65] }] },
   "Cri-Kee": { "tokens": ["Discipline & Strength", "Lucky Cricket Cage", "Cri-Kee Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 5, 5] }, { "level": 3, "quantities": [10, 10, 10] }, { "level": 4, "quantities": [15, 15, 15] }, { "level": 5, "quantities": [20, 20, 20] }, { "level": 6, "quantities": [25, 25, 25] }, { "level": 7, "quantities": [30, 30, 30] }, { "level": 8, "quantities": [35, 35, 35] }, { "level": 9, "quantities": [40, 40, 40] }, { "level": 10, "quantities": [50, 50, 50] }] },
@@ -598,6 +601,7 @@ const DMK_CHAR_TOKENS = {
   "Prince John": { "tokens": ["English Shortbow", "Prince John's Crown", "Prince John Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 25] }, { "level": 8, "quantities": [70, 35, 35] }, { "level": 9, "quantities": [80, 50, 50] }, { "level": 10, "quantities": [100, 65, 65] }] },
   "Robin Hood": { "tokens": ["English Shortbow", "Robin Hood's Bycocket", "Robin Hood Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 25] }, { "level": 8, "quantities": [70, 35, 35] }, { "level": 9, "quantities": [80, 50, 50] }, { "level": 10, "quantities": [100, 65, 65] }] },
   "Sir Hiss": { "tokens": ["English Shortbow", "Sir Hiss's Bonnet", "Sir Hiss Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 25] }, { "level": 8, "quantities": [70, 35, 35] }, { "level": 9, "quantities": [80, 50, 50] }, { "level": 10, "quantities": [100, 65, 65] }] },
+  "Sheriff of Nottingham": { "tokens": ["English Shortbow", "Sheriff of Nottingham's Feathered Hat", "Sheriff of Nottingham Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 2] }, { "level": 3, "quantities": [10, 3, 3] }, { "level": 4, "quantities": [20, 5, 5] }, { "level": 5, "quantities": [40, 10, 10] }, { "level": 6, "quantities": [50, 15, 15] }, { "level": 7, "quantities": [60, 25, 20] }, { "level": 8, "quantities": [70, 35, 25] }, { "level": 9, "quantities": [80, 50, 30] }, { "level": 10, "quantities": [100, 65, 40] }] },
   //Up
   "Carl Fredricksen": { "tokens": ["Ellie Badge", "Carl Fredricksen's Glasses", "Carl Fredricksen Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 2, 1] }, { "level": 3, "quantities": [10, 3, 2] }, { "level": 4, "quantities": [20, 5, 3] }, { "level": 5, "quantities": [40, 10, 5] }, { "level": 6, "quantities": [50, 15, 8] }, { "level": 7, "quantities": [60, 20, 12] }, { "level": 8, "quantities": [70, 25, 16] }, { "level": 9, "quantities": [80, 30, 20] }, { "level": 10, "quantities": [100, 40, 25] }] },
   "Charles Muntz": { "tokens": ["Ellie Badge", "Charles Muntz's Cane", "Charles Muntz Ears Hat"], "levels": [{ "level": 2, "quantities": [5, 5, 2] }, { "level": 3, "quantities": [10, 10, 3] }, { "level": 4, "quantities": [20, 20, 5] }, { "level": 5, "quantities": [40, 40, 10] }, { "level": 6, "quantities": [50, 50, 20] }, { "level": 7, "quantities": [60, 60, 30] }, { "level": 8, "quantities": [70, 70, 40] }, { "level": 9, "quantities": [80, 80, 50] }, { "level": 10, "quantities": [100, 100, 60] }] },
@@ -9079,7 +9083,69 @@ const DMK_TOKEN_ACTIVITIES = {
     { "char": "Fungus", "activity": "Try the Dish of the Day", "char_level": "Level 5", "time": "12h" },
     { "char": "Spike the Bee", "activity": "Relax on Leaves", "char_level": "Level 10", "time": "12h" },
     { "char": "Magic on Ice", "activity": "Sharpening Skate Blades", "char_level": "Level 3", "time": "8h" }
-  ]
+  ],
+  "Duke of Weselton's Medal Set": [
+  { "char": "Oaken", "activity": "Stock the Shop", "char_level": "Level 4", "time": "6h" },
+  { "char": "Davy Jones + Will Turner", "activity": "Setting a Challenge", "char_level": "Level 8", "time": "6h" },
+  { "char": "Nick Wilde", "activity": "Walk Downtown", "char_level": "Level 2", "time": "8h" },
+  { "char": "Rapunzel", "activity": "Find Pascal", "char_level": "Level 10", "time": "10h" },
+  { "char": "Arendelle Sledding Hill", "activity": "Polishing the Sled Runners", "char_level": "Level 2", "time": "8h" }
+],
+"Duke of Weselton Ears Hat": [
+  { "char": "Grand Pabbie", "activity": "Share Ancient Wisdom", "char_level": "Level 3", "time": "6h" },
+  { "char": "Maximus + Flynn", "activity": "Track Down Trouble", "char_level": "Level 2", "time": "6h" },
+  { "char": "Dewey + Donald Duck", "activity": "Chores Time", "char_level": "Level 6", "time": "8h" },
+  { "char": "Flora", "activity": "Grant Blessings of Beauty", "char_level": "Level 10", "time": "12h" },
+  { "char": "Arendelle Sledding Hill", "activity": "Polishing the Sled Runners", "char_level": "Level 3", "time": "8h" }
+],
+"Grand Pabbie's Crystals": [
+  { "char": "M-O", "activity": "Brush the Tennis Court", "char_level": "Level 6", "time": "8h" },
+  { "char": "Oaken", "activity": "Rent Out Some Sleds", "char_level": "Level 5", "time": "8h" },
+  { "char": "Aurora", "activity": "Hold a Banquet", "char_level": "Level 4", "time": "12h" },
+  { "char": "Drizella Tremaine + Anastasia Tremaine", "activity": "Fight for a Dance Partner", "char_level": "Level 6", "time": "12h" },
+  { "char": "Mowgli + Baloo", "activity": "Forget About Worries", "char_level": "Level 6", "time": "12h" },
+  { "char": "Arendelle Sledding Hill", "activity": "Polishing the Sled Runners", "char_level": "Level 4", "time": "8h" }
+],
+"Grand Pabbie Ears Hat": [
+  { "char": "Duke of Weselton", "activity": "Take a Royal Sled Ride", "char_level": "Level 5", "time": "8h" },
+  { "char": "Flower + Bambi", "activity": "Talk about Hibernation", "char_level": "Level 5", "time": "8h" },
+  { "char": "Judy Hopps", "activity": "Paper Trail", "char_level": "Level 10", "time": "12h" },
+  { "char": "Randall Boggs + Mike Wazowski", "activity": "Race Mike around Work", "char_level": "Level 1", "time": "12h" },
+  { "char": "Tony + Lady", "activity": "Walk a Lady Home", "char_level": "Level 7", "time": "12h" },
+  { "char": "Arendelle Castle Coaster", "activity": "Polishing the Wheels", "char_level": "Level 3", "time": "8h" }
+],
+"Oaken's Wool Cap": [
+  { "char": "Duke of Weselton", "activity": "Inspect the Troll Village", "char_level": "Level 3", "time": "4h" },
+  { "char": "M-O", "activity": "Wipe Up Dirt", "char_level": "Level 3", "time": "4h" },
+  { "char": "WALL•E + EVE", "activity": "Follow Curiosity", "char_level": "Level 5", "time": "6h" },
+  { "char": "Prince Phillip", "activity": "Visit the Fairies", "char_level": "Level 4", "time": "8h" },
+  { "char": "Arendelle Sledding Hill", "activity": "Polishing the Sled Runners", "char_level": "Level 0", "time": "8h" }
+],
+"Oaken Ears Hat": [
+  { "char": "Grand Pabbie", "activity": "Hold a Troll Gathering", "char_level": "Level 2", "time": "4h" },
+  { "char": "Merryweather", "activity": "Clean the Hut", "char_level": "Level 1", "time": "4h" },
+  { "char": "Rapunzel", "activity": "Relaxing with Donuts!", "char_level": "Level 9", "time": "6h" },
+  { "char": "Louie + Huey", "activity": "Suggest Fun Ideas", "char_level": "Level 5", "time": "8h" },
+  { "char": "Arendelle Sledding Hill", "activity": "Polishing the Sled Runners", "char_level": "Level 1", "time": "8h" }
+],
+"Sheriff of Nottingham's Feathered Hat": [
+  { "char": "Maximus", "activity": "Find a Way up the Tower", "char_level": "Level 1", "time": "6h" },
+  { "char": "The Captain", "activity": "Investigate a Transport Truck", "char_level": "Level 6", "time": "8h" },
+  { "char": "Celia Mae", "activity": "Manage Desk", "char_level": "Level 5", "time": "12h" },
+  { "char": "Dale", "activity": "Sailing for Acorns", "char_level": "Level 10", "time": "12h" },
+  { "char": "Judy Hopps + Nick Wilde", "activity": "Traffic Duty", "char_level": "Level 4", "time": "12h" },
+  { "char": "Hamm + Buzz Lightyear", "activity": "Evil Dr. Porkchop", "char_level": "Level 10", "time": "16h" },
+  { "char": "Archery Tournament", "activity": "Stuffing Targets with Straw", "char_level": "Level 0", "time": "8h" }
+],
+"Sheriff of Nottingham Ears Hat": [
+  { "char": "Flower + Bambi", "activity": "Talk about Hibernation", "char_level": "Level 5", "time": "8h" },
+  { "char": "Flora", "activity": "Grant Blessings of Beauty", "char_level": "Level 10", "time": "12h" },
+  { "char": "Mrs. Jumbo", "activity": "Go for a Ride", "char_level": "Level 9", "time": "12h" },
+  { "char": "Roz", "activity": "Keep Files in Order", "char_level": "Level 1", "time": "12h" },
+  { "char": "Baloo + Shere Khan", "activity": "Avoiding the Claws", "char_level": "Level 7", "time": "12h" },
+  { "char": "Pascal + Rapunzel", "activity": "Pascal Found", "char_level": "Level 10", "time": "24h" },
+  { "char": "Archery Tournament", "activity": "Stuffing Targets with Straw", "char_level": "Level 2", "time": "8h" }
+]
 };
 
 //This is used to calculate the cost of enchanting a character's item. The cost increases with each level of enchantment, and the blueprint required also changes. The time required for each enchantment is also included, as this is a factor in determining which enchantments to prioritize when resources are limited.
@@ -9326,7 +9392,10 @@ const DMK_ENCHANTMENTS = [
   { "collection": "Cars", "name": "Piston Cup Speedway", "base_token": "Jackson Storm's Emblem", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "Jackson Storm Ears Hat", "cost": 80, "total": 160 }, { "level": 2, "token": "Maddy's Fan Flag", "cost": 40, "total": 200 }, { "level": 3, "token": "Maddy McGear Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "Cruz Ramirez's Headset", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
   { "collection": "Monsters, Inc.", "name": "Scary Maze", "base_token": "Art's Dream Journal", "base_cost": "60", "timing": "Every 6h", "levels": [{ "level": 1, "token": "Squishy's Photo Camera", "cost": 60, "total": 120 }, { "level": 2, "token": "Don Carlton's Business Card Fan", "cost": 30, "total": 150 }, { "level": 3, "token": "Dean Hardscrabble's Stone Bust", "cost": 30, "total": 180 }, { "level": 4, "token": "", "cost": 30, "total": 210 }, { "level": 5, "token": "Two Drop Chances Token", "cost": 30, "total": 240 }] },
   { "collection": "Monsters, Inc.", "name": "Monsters University Library", "base_token": "Art Ears Hat", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "Squishy Ears Hat", "cost": 80, "total": 160 }, { "level": 2, "token": "Don Carlton Ears Hat", "cost": 40, "total": 200 }, { "level": 3, "token": "Dean Hardscrabble Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
-  { "collection": "Disney Parks", "name": "Magic on Ice", "base_token": "", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "", "cost": 80, "total": 160 }, { "level": 2, "token": "Bobsled", "cost": 40, "total": 200 }, { "level": 3, "token": "The Abominable Snowman Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] }
+  { "collection": "Disney Parks", "name": "Magic on Ice", "base_token": "", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "", "cost": 80, "total": 160 }, { "level": 2, "token": "Bobsled", "cost": 40, "total": 200 }, { "level": 3, "token": "The Abominable Snowman Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
+  { "collection": "Frozen", "name": "Arendelle Sledding Hill", "base_token": "Oaken's Wool Cap", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "Oaken Ears Hat", "cost": 80, "total": 160 }, { "level": 2, "token": "Duke of Weselton's Medal Set", "cost": 40, "total": 200 }, { "level": 3, "token": "Duke of Weselton Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "Grand Pabbie's Crystals", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
+  { "collection": "Frozen", "name": "Arendelle Castle Coaster", "base_token": "", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "", "cost": 80, "total": 160 }, { "level": 2, "token": "", "cost": 40, "total": 200 }, { "level": 3, "token": "Grand Pabbie Ears Hat", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] },
+  { "collection": "Robin Hood", "name": "Archery Tournament", "base_token": "Sheriff of Nottingham's Feathered Hat", "base_cost": "80", "timing": "Every 8h", "levels": [{ "level": 1, "token": "", "cost": 80, "total": 160 }, { "level": 2, "token": "Sheriff of Nottingham Ears Hat", "cost": 40, "total": 200 }, { "level": 3, "token": "", "cost": 40, "total": 240 }, { "level": 4, "token": "", "cost": 40, "total": 280 }, { "level": 5, "token": "Two Drop Chances", "cost": 40, "total": 320 }] }
 ];
 
 // This object maps each token to the attractions that can drop it, along with the collection, enchant level, timing, and cost of each source.
@@ -10221,7 +10290,15 @@ const TOKEN_SOURCES = {
   "Fifi's Bow": [{ "attraction": "Mickey and Minnie's Runaway Railway", "collection": "Mickey and Friends", "enchant_level": 0, "timing": "Every 8h", "cost": 80 }],
   "Fifi Ears Hat": [{ "attraction": "Mickey and Minnie's Runaway Railway", "collection": "Mickey and Friends", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }],
   "Bobsled": [{ "attraction": "Magic on Ice", "collection": "Disney Parks", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }],
-  "The Abominable Snowman Ears Hat": [{ "attraction": "Magic on Ice", "collection": "Disney Parks", "enchant_level": 3, "timing": "Every 8h", "cost": 80 }]
+  "The Abominable Snowman Ears Hat": [{ "attraction": "Magic on Ice", "collection": "Disney Parks", "enchant_level": 3, "timing": "Every 8h", "cost": 80 }],
+  "Oaken's Wool Cap": [{ "attraction": "Arendelle Sledding Hill", "collection": "Frozen", "enchant_level": 0, "timing": "Every 8h", "cost": 80 }],
+  "Oaken Ears Hat": [{ "attraction": "Arendelle Sledding Hill", "collection": "Frozen", "enchant_level": 1, "timing": "Every 8h", "cost": 80 }],
+  "Duke of Weselton's Medal Set": [{ "attraction": "Arendelle Sledding Hill", "collection": "Frozen", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }],
+  "Duke of Weselton Ears Hat": [{ "attraction": "Arendelle Sledding Hill", "collection": "Frozen", "enchant_level": 3, "timing": "Every 8h", "cost": 80 }],
+  "Grand Pabbie's Crystals": [{ "attraction": "Arendelle Sledding Hill", "collection": "Frozen", "enchant_level": 4, "timing": "Every 8h", "cost": 80 }],
+  "Grand Pabbie Ears Hat": [{ "attraction": "Arendelle Castle Coaster", "collection": "Frozen", "enchant_level": 3, "timing": "Every 8h", "cost": 80 }],
+  "Sheriff of Nottingham's Feathered Hat": [{ "attraction": "Archery Tournament", "collection": "Robin Hood", "enchant_level": 0, "timing": "Every 8h", "cost": 80 }],
+  "Sheriff of Nottingham Ears Hat": [{ "attraction": "Archery Tournament", "collection": "Robin Hood", "enchant_level": 2, "timing": "Every 8h", "cost": 80 }]
 };
 
 // ============ CHARACTER DATABASE ============
@@ -10495,7 +10572,10 @@ const DMK_ATTRACTIONS = [
   { id: 'attr_263', name: 'Mickey and Minnie\'s Runaway Railway', collection: 'Mickey and Friends', emoji: '🧚', elixir: false, size: '8x8', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
   { id: 'attr_264', name: 'Monsters University Library', collection: 'Monsters, Inc.', emoji: '🧚', elixir: false, size: '10x10', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
   { id: 'attr_265', name: 'Scary Maze', collection: 'Monsters, Inc.', emoji: '🧚', elixir: false, size: '8x8', rewardTime: '6h', rewardMagic: 60, magicPerHour: 10.0 },
-  { id: 'attr_266', name: 'Magic on Ice', collection: 'Disney Parks', emoji: '🧚', elixir: false, size: '11x10', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 }
+  { id: 'attr_266', name: 'Magic on Ice', collection: 'Disney Parks', emoji: '🧚', elixir: false, size: '11x10', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
+  { id: 'attr_267', name: 'Arendelle Sledding Hill', collection: 'Frozen', emoji: '🧚', elixir: false, size: '14x15', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
+  { id: 'attr_268', name: 'Arendelle Castle Coaster', collection: 'Frozen', emoji: '🧚', elixir: false, size: '13x13', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 },
+  { id: 'attr_269', name: 'Archery Tournament', collection: 'Robin Hood', emoji: '🧚', elixir: false, size: '12x12', rewardTime: '8h', rewardMagic: 80, magicPerHour: 10.0 }
 ];
 
 //Consessions
@@ -10779,7 +10859,8 @@ const DMK_CONCESSIONS_DATA = [
   { "collection": "Disney Parks", "name": "Ice Wand Stand", "category": "Souvenir Stand", "exchange_rate": "8125", "elixir": "1625", "time": "16h", "xp": "3", "magic": "165", "magic_per_hour": "10.31" },
   { "collection": "Disney Parks", "name": "Rainbow Ice Cream Stand", "category": "Food Stand", "exchange_rate": "10000", "elixir": "1250", "time": "4h", "xp": "3", "magic": "35", "magic_per_hour": "10.31" },
   { "collection": "Nightmare Before Christmas", "name": "Sally Cookie Stand", "category": "Food Stand", "exchange_rate": "8125", "elixir": "1625", "time": "6h", "xp": "3", "magic": "60", "magic_per_hour": "10.00" },
-  { "collection": "The Emperor's New Groove", "name": "Yzma's Potion Sipper Stand", "category": "Drink Stand", "exchange_rate": "10000", "elixir": "1250", "time": "8h", "xp": "3", "magic": "70", "magic_per_hour": "7.50" }
+  { "collection": "The Emperor's New Groove", "name": "Yzma's Potion Sipper Stand", "category": "Drink Stand", "exchange_rate": "10000", "elixir": "1250", "time": "8h", "xp": "3", "magic": "70", "magic_per_hour": "7.50" },
+  { "collection": "Frozen", "name": "Olaf Plush Toy Stand", "category": "Souvenir Stand", "exchange_rate": "8125", "elixir": "1625", "time": "16h", "xp": "3", "magic": "165", "magic_per_hour": "10.31" }
 ];
 
 // Categories: Trophy | Greenery | Monument | Scenery | Amenity
@@ -11065,7 +11146,8 @@ const DMK_DECORATIONS = [
   { name: "Majestic Streetlight", category: "Amenity", collection: "Disney Parks", size: "3×3", emoji: "🪑", rarity: "Legendary", elixir: 1650 },
   { name: "Maleficent's Throne", category: "Amenity", collection: "Sleeping Beauty", size: "3×3", emoji: "🪑", rarity: "Common", elixir: 75 },
   { name: "Spooky Pumpkin Pole", category: "Greenery", collection: "Nightmare Before Christmas", size: "3×3", emoji: "🌿", rarity: "Uncommon", elixir: 150 },
-  { name: "The Black Cauldron Pedestal", category: "Monument", collection: "The Black Cauldron", size: "3×3", emoji: "🗿", rarity: "Epic", elixir: 625 }
+  { name: "The Black Cauldron Pedestal", category: "Monument", collection: "The Black Cauldron", size: "3×3", emoji: "🗿", rarity: "Epic", elixir: 625 },
+  { name: "Frozen Gold Trophy", category: "Trophy", collection: "Frozen", size: "3×3", emoji: "🏆", rarity: "Legendary", elixir: 1250 }
 ];
 
 // Characters are listed as [name, collection, type (s = support, p = premium, e = event), emoji]
@@ -11296,6 +11378,9 @@ const DMK_CHARS = [
   ["Honeymaren", "Frozen", "e", "❄️"],
   ["Marshmallow", "Frozen", "e", "❄️"],
   ["Ryder", "Frozen", "e", "❄️"],
+  ["Duke of Weselton", "Frozen", "e", "❄️"],
+  ["Grand Pabbie", "Frozen", "e", "❄️"],
+  ["Oaken", "Frozen", "e", "❄️"],
   // Mulan
   ["Mulan", "Mulan", "e", "🏮"],
   ["Mushu", "Mulan", "e", "🐉"],
@@ -11511,6 +11596,7 @@ const DMK_CHARS = [
   ["Little John", "Robin Hood", "e", "🐻"],
   ["Prince John", "Robin Hood", "e", "👑"],
   ["Sir Hiss", "Robin Hood", "e", "🏹"],
+  ["Sheriff of Nottingham", "Robin Hood", "e", "🏹"],
   // The Aristocats
   ["Duchess", "The Aristocats", "e", "🐱"],
   ["Thomas O'Malley", "The Aristocats", "e", "🐱"],
@@ -12262,7 +12348,11 @@ const CHAR_URLS = {
   'Don Carlton': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/b/b3/Cp-don_carlton.png/revision/latest?cb=20260908215048',
   'Squishy': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/4/41/Cp-squishy.png/revision/latest?cb=20260909223622',
   'Fifi': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/a/a3/Cp-fifi.png/revision/latest?cb=20260909223611',
-  'The Abominable Snowman': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/4/4e/Cp-the_abominable_snowman.png/revision/latest?cb=20261008083102'
+  'The Abominable Snowman': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/4/4e/Cp-the_abominable_snowman.png/revision/latest?cb=20261008083102',
+  'Duke of Weselton': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/8/8e/Cp-duke_of_weselton.png/revision/latest?cb=20261103144203',
+  'Grand Pabbie': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/d/db/Cp-grand_pabbie.png/revision/latest?cb=20261103144200',
+  'Oaken': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/e/ea/Cp-oaken.png/revision/latest?cb=20261103144201',
+  'Sheriff of Nottingham': 'https://static.wikia.nocookie.net/disneymagicalkingdoms/images/7/7f/Cp-sheriff_of_nottingham.png/revision/latest?cb=20261103163959'
 };
 
 // DMK costumes data
@@ -12285,9 +12375,11 @@ const DMK_COSTUMES = [
   { char: 'Anna', collection: 'Frozen', costume: 'Holiday' },
   { char: 'Anna', collection: 'Frozen', costume: 'Queen' },
   { char: 'Anna', collection: 'Frozen', costume: 'Travel' },
+  { char: 'Anna', collection: 'Frozen', costume: 'Nightgown' },
   { char: 'Elsa', collection: 'Frozen', costume: 'Holiday' },
   { char: 'Elsa', collection: 'Frozen', costume: 'Snow Queen' },
   { char: 'Elsa', collection: 'Frozen', costume: 'Travel' },
+  { char: 'Elsa', collection: 'Frozen', costume: 'Nightgown' },
   { char: 'Marshmallow', collection: 'Frozen', costume: 'Angry' },
   { char: 'Olaf', collection: 'Frozen', costume: 'Holiday' },
   { char: 'Madame Leota', collection: 'Haunted Mansion', costume: 'Crystal Icicle' },
@@ -14575,5 +14667,13 @@ const TOKEN_RARITY = {
   "Fifi's Bow": "epic",
   "Fifi Ears Hat": "legendary",
   "Bobsled": "epic",
-  "The Abominable Snowman Ears Hat": "legendary"
+  "The Abominable Snowman Ears Hat": "legendary",
+  "Duke of Weselton's Medal Set": "uncommon",
+  "Duke of Weselton Ears Hat": "rare",
+  "Grand Pabbie's Crystals": "epic",
+  "Grand Pabbie Ears Hat": "legendary",
+  "Oaken's Wool Cap": "common",
+  "Oaken Ears Hat": "common",
+  "Sheriff of Nottingham's Feathered Hat": "epic",
+  "Sheriff of Nottingham Ears Hat": "legendary"
 };
