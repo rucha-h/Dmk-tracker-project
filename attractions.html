@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,59 +10,53 @@
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body  data-page="attractions">
+
+<body data-page="attractions">
   <!-- Header -->
   <header>
     <h1>DMK Helper</h1>
   </header>
 
   <!-- Navigation -->
- <nav class="tabs">
-  <a class="tab" href="index.html"><span class="tab-icon">🗺️</span>Dashboard</a>
-  <a class="tab" href="characters.html"><span class="tab-icon">🌟</span>Characters</a>
-  <a class="tab active" href="attractions.html"><span class="tab-icon">🏗️</span>Attractions</a>
-  <a class="tab" href="costumes.html"><span class="tab-icon">👗</span>Costumes</a>
-  <a class="tab" href="tokens.html"><span class="tab-icon">🪙</span>Tokens</a>
-  <a class="tab" href="floats.html"><span class="tab-icon">🎡</span>Floats</a>
-  <a class="tab" href="concessions.html"><span class="tab-icon">🍦</span>Concessions</a>
-  <a class="tab" href="enchantments.html"><span class="tab-icon">⚡</span>Enchantments</a>
-  <a class="tab" href="campaign.html"><span class="tab-icon">📖</span>Campaign</a>
-  <a class="tab" href="decorations.html"><span class="tab-icon">🎀</span>Decorations</a>
-  <a class="tab" href="tips.html"><span class="tab-icon">💡</span>F2P Tips</a>
-</nav>
+  <nav class="tabs" id="main-nav"></nav>
+  <script src="nav.js"></script>
 
   <!-- Main Content -->
   <main>
     <!-- ATTRACTIONS -->
     <div id="tab-attractions" class="section active">
-     <div class="card" style="margin-bottom:10px;">
-      <div class="card-title"><span class="icon">🏗️</span>Attractions
-        <span id="attr-pct-label" style="font-size:12px;font-weight:400;color:var(--muted);margin-left:auto;"></span>
-      </div>
-      <div style="height:6px;background:rgba(255,255,255,0.06);border-radius:10px;overflow:hidden;">
-        <div id="attr-prog-bar" style="height:100%;width:0%;border-radius:10px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 0.4s;"></div>
-      </div>
-    </div>
+      <div class="card attr-toolbar">
+        <div class="attr-toolbar-top">
+          <span class="attr-toolbar-title">🏗️ Attractions</span>
+          <span id="attr-pct-label"></span>
+          <span id="attr-count"></span>
+        </div>
+        <div class="attr-progress">
+          <div id="attr-prog-bar"></div>
+        </div>
 
-    <div class="card" style="padding:12px 16px;margin-bottom:10px;">
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-        <input type="text" id="attr-search-input" placeholder="🔍 Search attractions..." autocomplete="off"
-          style="flex:1;min-width:160px;font-size:13px;">
-        <select id="attr-collection-filter"
-          style="font-size:11px;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:4px 8px;cursor:pointer;height:32px;">
-          <option value="">All Collections</option>
-        </select>
+        <div class="attr-toolbar-row">
+          <input type="text" id="attr-search-input" placeholder="🔍 Search attractions, tokens, characters..."
+            autocomplete="off">
+          <select id="attr-collection-filter">
+            <option value="">All Collections</option>
+          </select>
+          <select id="attr-status">
+            <option value="all">All statuses</option>
+            <option value="built">Built</option>
+            <option value="not-built">Not built</option>
+            <option value="useful">🪙 Useful now</option>
+            <option value="enchant">⚡ Blocked by enchant level</option>
+          </select>
+          <div class="char-filters attr-type-filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="regular">Regular</button>
+            <button class="filter-btn" data-filter="elixir" style="color:var(--teal);">⚗️ Elixir</button>
+          </div>
+        </div>
       </div>
-      <div class="char-filters" style="margin-top:10px;flex-wrap:wrap;">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="built">Built</button>
-        <button class="filter-btn" data-filter="not-built">Not Built</button>
-        <button class="filter-btn" data-filter="regular">Regular</button>
-        <button class="filter-btn" data-filter="elixir" style="color:var(--teal);">⚗️ Elixir</button>
-      </div>
-    </div>
 
-    <div id="attr-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;"></div>
+      <div id="attr-grid"></div>
     </div>
   </main>
 
@@ -69,7 +64,8 @@
   <footer>
     <p>DMK Helper © 2026</p>
   </footer>
-   <script src="data.js"></script>
+  <script src="data.js"></script>
   <script src="main.js"></script>
 </body>
+
 </html>

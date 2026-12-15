@@ -1272,27 +1272,67 @@
     display: block;
   }
 
-/* ============ RENDER-COST HELPERS ============ */
+/* ============ ATTRACTIONS (merged card) ============ */
+.attr-group { margin-bottom: 16px; }
+.coll-header.sticky { position: sticky; top: 0; z-index: 5; border: 1px solid var(--border); }
+.attr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; align-items: start; }
+.attr-card { background: var(--card2); border: 1px solid var(--border); border-radius: 14px; }
+.attr-card.built { border-color: rgba(57, 232, 124, 0.5); background: rgba(57, 232, 124, 0.05); }
+.attr-card.open { grid-column: 1 / -1; }
+.attr-head { padding: 12px 14px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+.attr-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.attr-title { min-width: 0; }
+.attr-name { font-weight: 800; font-size: 13px; line-height: 1.3; }
+.attr-sub { font-size: 11px; color: var(--muted); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.attr-ctrl { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.attr-built-btn { border: 1px solid var(--border); background: var(--card); color: var(--muted); border-radius: 20px; padding: 3px 11px; font-size: 11px; font-weight: 700; font-family: 'Nunito', sans-serif; cursor: pointer; }
+.attr-built-btn.on { background: rgba(57, 232, 124, 0.15); color: var(--green); border-color: rgba(57, 232, 124, 0.35); }
+.attr-chev { color: var(--muted); font-size: 11px; width: 14px; text-align: center; }
+.attr-meta { font-size: 11px; color: var(--muted); align-items: flex-start; }
+.attr-meta b { color: var(--text); font-weight: 700; }
+.attr-summary { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; text-align: right; min-width: 0; }
+.attr-need { color: var(--gold); font-weight: 700; }
+.attr-sep { opacity: 0.5; }
+.attr-body { display: none; border-top: 1px solid var(--border); padding: 12px 14px; flex-direction: column; gap: 14px; }
+.attr-card.open .attr-body { display: flex; }
+.attr-section { display: flex; flex-direction: column; gap: 10px; }
+.attr-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
+.attr-label-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.attr-dots-row { display: flex; align-items: center; gap: 4px; }
+.attr-lvl-count { margin-left: auto; font-size: 11px; color: var(--muted); }
+.attr-lvl-count.maxed { color: var(--green); }
+.enc-dot { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; border: 2px solid var(--c); color: var(--c); cursor: pointer; }
+.enc-dot.done { background: var(--c); color: #fff; }
+.enc-dot.locked { cursor: not-allowed; opacity: 0.35; }
+.attr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.attr-chip { background: var(--card); border-radius: 6px; padding: 2px 8px; font-size: 11px; }
+.attr-note { padding: 6px 10px; background: var(--card); border-radius: 8px; font-size: 11px; color: var(--muted); }
+.attr-note.maxed { background: rgba(57, 232, 124, 0.08); color: var(--green); font-weight: 700; }
+.attr-drop { display: flex; align-items: center; gap: 6px; padding: 4px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+.attr-drop.locked { opacity: 0.35; }
+.attr-lv { font-size: 10px; font-weight: 700; min-width: 24px; }
+.attr-dname { flex: 1; min-width: 0; }
+.attr-dmeta { font-size: 10px; color: var(--muted); flex-shrink: 0; }
+.attr-need-badge { font-size: 9px; font-weight: 800; background: rgba(245, 200, 66, 0.18); color: var(--gold); padding: 1px 6px; border-radius: 6px; margin-left: 6px; }
+.attr-task { padding: 4px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.attr-task-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
+.attr-task-row.blocked { opacity: 0.4; filter: grayscale(1); }
+.attr-foot { font-size: 11px; color: var(--muted); }
+.attr-foot b { color: var(--text); }
 
-/* Skip layout/paint of off-screen cards. `auto` in contain-intrinsic-size makes the browser
-   remember each card's real height after it has been shown once. */
-.cv-auto {
+/* ============ ATTRACTIONS TOOLBAR ============ */
+.attr-toolbar { padding: 10px 14px; margin-bottom: 10px; }
+.attr-toolbar-top { display: flex; align-items: baseline; gap: 8px; font-size: 11px; color: var(--muted); }
+.attr-toolbar-title { font-family: 'Cinzel Decorative', cursive; font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+.attr-toolbar-top #attr-count { margin-left: auto; }
+.attr-progress { height: 4px; background: rgba(255, 255, 255, 0.06); border-radius: 10px; overflow: hidden; margin: 6px 0 8px; }
+.attr-progress > div { height: 100%; width: 0; border-radius: 10px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: width 0.4s; }
+.attr-toolbar-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.attr-toolbar-row input[type="text"] { height: 30px; padding: 4px 10px; font-size: 12px; }
+.attr-toolbar-row select { width: auto; height: 30px; padding: 2px 8px; font-size: 11px; }
+.attr-toolbar-row .char-filters { margin: 0; flex-wrap: nowrap; gap: 4px; }
+.attr-toolbar-row .filter-btn { padding: 3px 10px; }
+.attr-card {
   content-visibility: auto;
-  contain-intrinsic-size: auto 180px;
-}
-
-.char-card {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 150px;
-}
-
-/* Shared card shell for attraction / decoration items (ownership colours are added inline) */
-.item-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  contain-intrinsic-size: auto 90px;
 }

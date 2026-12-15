@@ -125,7 +125,6 @@ const renderQuestsDebounced = debounce(renderQuests);
 const renderConcessionsDebounced = debounce(renderConcessions);
 const renderCostumesDebounced = debounce(renderCostumes);
 const renderDecorationsDebounced = debounce(renderDecorations);
-const renderEnchantmentsTabDebounced = debounce(renderEnchantmentsTab);
 const renderFloatsDebounced = debounce(renderFloats);
 const renderTokensDebounced = debounce(renderTokens);
 
@@ -293,7 +292,6 @@ function setCollectionToken(collectionName, token, total, chars = null) {
 let tokFilter = loadFilterState('tok', 'all');
 let floatFilter = loadFilterState('float', 'all');
 let conOwnerFilter = loadFilterState('con', 'all'); // 'all' | 'operating' | 'idle' | 'missing'
-let encBuiltFilter = loadFilterState('enc', 'all');
 
 // ============ STATE ============
 let state = {
@@ -313,13 +311,19 @@ let state = {
 };
 
 // ============ LOAD / SAVE ============
+const _nkCache = new Map();
 function normalizeKey(value) {
-  return String(value || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '') 
-    .replace(/&/g, 'and')
-    .replace(/[^a-z0-9]/gi, '')
-    .toLowerCase();
+  const raw = String(value || '');
+  let r = _nkCache.get(raw);
+  if (r === undefined) {
+    r = raw.normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/&/g, 'and')
+      .replace(/[^a-z0-9]/gi, '')
+      .toLowerCase();
+    _nkCache.set(raw, r);
+  }
+  return r;
 }
 
 // Build canonical character list from DMK_CHARS
@@ -758,38 +762,25 @@ function refreshTrackerViews() {
 
 function deductTokensForLevelUp(char, newLevel) {
   const td = DMK_CHAR_TOKENS[char.name];
-  const needed = td?.levels.find(l => l.level === newLevel);
-  if (!needed?.tokens || !state.token_inventory) return;
+  const lvl = td?.levels.find(l => l.level === newLevel);
+  if (!td || !lvl?.quantities || !state.token_inventory) return; // no entry (e.g. Pluto at L1) = nothing to pay
 
-  const sharedToken = td?.tokens?.[0];
-  const sharedCollChars = sharedToken
-    ? state.characters.filter(ch => ch.collection === char.collection && DMK_CHAR_TOKENS[ch.name]?.tokens?.[0] === sharedToken)
-    : [];
-  const isShared = sharedCollChars.length > 1 && sharedToken && needed.tokens.includes(sharedToken);
+  const sharedToken = td.tokens[0];
+  const sharedChars = state.characters.filter(ch =>
+    ch.collection === char.collection &&
+    DMK_CHAR_TOKENS[ch.name]?.tokens?.[0] === sharedToken);
+  const isPooled = sharedChars.length > 1;
 
-  if (isShared) {
-    const sharedIdx = needed.tokens.indexOf(sharedToken);
-    const sharedQty = sharedIdx >= 0 ? (needed.quantities[sharedIdx] || 0) : 0;
-    const pool = getCollectionTokenTotal(char.collection, sharedToken, sharedCollChars);
-    const newPool = Math.max(0, pool - sharedQty);
-    distributeCollectionToken(char.collection, sharedToken, newPool, sharedCollChars);
-
-    // Also deduct any OTHER (non-shared) tokens required at this level from this
-    // character's own inventory — previously skipped whenever the pooled branch ran.
-    if (state.token_inventory[char.name]) {
-      td.tokens.forEach((t, i) => {
-        if (t === sharedToken) return;
-        if (state.token_inventory[char.name][t]) {
-          state.token_inventory[char.name][t] = Math.max(0, (state.token_inventory[char.name][t] || 0) - (needed.quantities[i] || 0));
-        }
-      });
+  td.tokens.forEach((t, i) => {
+    const qty = lvl.quantities[i] || 0;
+    if (!qty) return;
+    if (i === 0 && isPooled) {
+      const pool = getCollectionTokenTotal(char.collection, t, sharedChars);
+      distributeCollectionToken(char.collection, t, Math.max(0, pool - qty), sharedChars);
+    } else if (state.token_inventory[char.name]?.[t]) {
+      state.token_inventory[char.name][t] = Math.max(0, state.token_inventory[char.name][t] - qty);
     }
-  } else if (state.token_inventory[char.name]) {
-    td.tokens.forEach((t, i) => {
-      if (state.token_inventory[char.name][t])
-        state.token_inventory[char.name][t] = Math.max(0, (state.token_inventory[char.name][t] || 0) - (needed.quantities[i] || 0));
-    });
-  }
+  });
 }
 
 function levelUp(id) {
@@ -1533,8 +1524,201 @@ function updateDashboard() {
   }
 }
 
+// ============================================================
+// ATTRACTION TOKEN TASKS — index + status logic (no UI)
+// Paste into main.js (after loadAttractions/loadCostumes) or load as its own <script>.
+// Relies on globals that already exist: state, normalizeKey, DMK_TOKEN_ACTIVITIES,
+// DMK_CHAR_TOKENS, getNeededQty, getEffectiveTokenHave.
+// ============================================================
+
+function parseLevelNum(s) {
+  const m = /(\d+)/.exec(String(s || ''));
+  return m ? parseInt(m[1], 10) : 0;
+}
+
+function timeToMinutes(t) {
+  const m = /(\d+)\s*([hm])/i.exec(String(t || ''));
+  if (!m) return 99999;
+  return parseInt(m[1], 10) * (m[2].toLowerCase() === 'h' ? 60 : 1);
+}
+
+// ---- Step 2: invert DMK_TOKEN_ACTIVITIES into attraction -> tasks (built once) ----
+let ATTR_TASKS = null; // normalizeKey(attractionName) -> [task]
+
+// Converts one DMK_TOKEN_ACTIVITIES row into a task object (null for floats).
+// Works with old-format rows too (no requires / source_type).
+function rowToTask(token, r) {
+  if (r.source_type === 'float' || r.char_level === 'Float') return null;
+  if (r.source_type === 'attraction') {
+    const lvl = parseLevelNum(r.char_level);
+    return {
+      token, kind: 'attraction', char: r.char, activity: r.activity, time: r.time,
+      enchRequired: lvl, requiresAttractions: [{ name: r.char, ench_level: lvl }],
+      costumes: [], chars: [], alsoDrops: [],
+    };
+  }
+  const names = String(r.char).split(/\s\+\s/).map(s => s.trim()).filter(Boolean);
+  return {
+    token, kind: 'character', char: r.char, activity: r.activity, time: r.time,
+    enchRequired: 0,
+    requiresAttractions: r.requires?.attractions || [],
+    costumes: r.requires?.costumes || [],
+    chars: names.map((n, i) => ({ name: n, level: parseLevelNum(i === 0 ? r.char_level : (r.with_level || r.char_level)) })),
+    alsoDrops: [],
+  };
+}
+
+function buildAttrTasks() {
+  const index = {};
+  const add = (attrName, task) => {
+    const key = normalizeKey(attrName);
+    (index[key] = index[key] || []).push(task);
+  };
+  Object.entries(DMK_TOKEN_ACTIVITIES).forEach(([token, rows]) => {
+    rows.forEach(r => {
+      const task = rowToTask(token, r);
+      if (!task) return;
+      if (task.kind === 'attraction') { add(r.char, task); return; }
+      // character task: listed under every attraction it requires
+      task.requiresAttractions.forEach(a => add(a.name, { ...task, enchRequired: a.ench_level || 0 }));
+    });
+  });
+  return index;
+}
+
+// ---- tokens that welcomed, non-maxed characters still need (same rules as renderTokenSummary) ----
+function getNeededTokenGaps() {
+  const gaps = {};
+  const seenShared = new Set();
+  state.characters.filter(c => c.welcomed && c.level < c.max).forEach(c => {
+    const needed = getNeededQty(c.name, c.level);
+    if (!needed) return;
+    needed.tokens.forEach((t, i) => {
+      const isShared = DMK_CHAR_TOKENS[c.name]?.tokens?.[0] === t;
+      const sk = c.collection + '|' + t;
+      if (isShared) { if (seenShared.has(sk)) return; seenShared.add(sk); }
+      const gap = Math.max(0, needed.quantities[i] - getEffectiveTokenHave(c, t));
+      if (gap > 0) gaps[t] = (gaps[t] || 0) + gap;
+    });
+  });
+  return gaps;
+}
+
+// ---- Step 3: status of one task ----
+// returns { available: bool, reasons: [{code, text}], needed: bool, gap: number }
+// in getTaskStatus, replace the three .find() lookups
+function getTaskStatus(task, ctx) {
+  const reasons = [];
+  // built lazily so existing callers (e.g. tokenSourceRowsHtml) keep working
+  const attrs = ctx.attrs || (ctx.attrs = new Map(state.attractions.map(a => [normalizeKey(a.name), a])));
+  const chars = ctx.chars || (ctx.chars = new Map(state.characters.map(c => [normalizeKey(c.name), c])));
+  const costumes = ctx.costumes || (ctx.costumes = new Map(state.costumes.map(c => [c.id, c])));
+
+  task.requiresAttractions.forEach(req => {
+    const a = attrs.get(normalizeKey(req.name));
+    if (!a || !a.built) {
+      reasons.push({ code: 'unbuilt', text: `Build ${req.name}` });
+    } else if ((a.enchant_level || 0) < (req.ench_level || 0)) {
+      reasons.push({ code: 'enchant', text: `${req.name} needs enchant L${req.ench_level}` });
+    }
+  });
+
+  task.chars.forEach(c => {
+    const ch = chars.get(normalizeKey(c.name));
+    if (!ch || !ch.welcomed) reasons.push({ code: 'char', text: `Welcome ${c.name}` });
+    else if ((parseInt(ch.level) || 0) < c.level) reasons.push({ code: 'char-level', text: `${c.name} needs Lv ${c.level}` });
+  });
+
+  task.costumes.forEach(id => {
+    const cos = costumes.get(id);
+    if (!cos || !cos.owned) reasons.push({ code: 'costume', text: `Needs ${id.replace(/^cos_/, '').replace('|', ' ')} costume` });
+  });
+
+  const gap = ctx.gaps[task.token] || 0;
+  return { available: reasons.length === 0, reasons, needed: gap > 0, gap };
+}
+
+// ---- per-attraction summary used by the card ----
+// returns { total, available, needed, groups: [{token, gap, tasks:[{task,status}]}] }
+function getAttractionTasks(attractionName, ctx) {
+  if (!ATTR_TASKS) ATTR_TASKS = buildAttrTasks();
+  ctx = ctx || { gaps: getNeededTokenGaps() };
+  const tasks = (ATTR_TASKS[normalizeKey(attractionName)] || []).map(task => ({ task, status: getTaskStatus(task, ctx) }));
+
+  const byToken = {};
+  tasks.forEach(t => (byToken[t.task.token] = byToken[t.task.token] || []).push(t));
+
+  const groups = Object.entries(byToken).map(([token, list]) => {
+    // available first, then by shortest time
+    list.sort((a, b) => (b.status.available - a.status.available) || timeToMinutes(a.task.time) - timeToMinutes(b.task.time));
+    return { token, gap: ctx.gaps[token] || 0, anyAvailable: list.some(t => t.status.available), tasks: list };
+  });
+  // needed + available tokens first, then needed but blocked, then the rest
+  const rank = g => (g.gap > 0 ? 0 : 2) + (g.anyAvailable ? 0 : 1);
+  groups.sort((a, b) => rank(a) - rank(b) || a.token.localeCompare(b.token));
+
+  return {
+    total: tasks.length,
+    available: tasks.filter(t => t.status.available).length,
+    needed: tasks.filter(t => t.status.available && t.status.needed).length,
+    groups,
+  };
+}
+
+
+// ---- Tokens tab: activity rows with source type, requirements and greyed-out blocked rows ----
+function tokenSourceRowsHtml(sources, token) {
+  const ctx = { gaps: {} };
+  const items = sources.map(r => {
+    const task = rowToTask(token, r);
+    return { r, status: task ? getTaskStatus(task, ctx) : { available: true, reasons: [] } };
+  });
+  items.sort((a, b) => (b.status.available - a.status.available) || timeToMinutes(a.r.time) - timeToMinutes(b.r.time));
+
+  return items.map(({ r, status }) => {
+    const lvl = parseLevelNum(r.char_level);
+    const type = r.source_type || (r.char_level === 'Float' ? 'float' : 'character');
+    const icon = type === 'attraction' ? '🏗️' : type === 'float' ? '🎡' : '👤';
+    const chip = type === 'attraction' ? (lvl > 0 ? '⚡L' + lvl : 'Base') : type === 'float' ? 'Float' : 'Lv ' + lvl;
+    const label = type === 'float' ? esc(r.char) : `${esc(r.char)}${r.activity ? ` · <span style="font-size:10px;color:var(--muted);">${esc(r.activity)}</span>` : ''}`;
+    let note = '';
+    if (!status.available) {
+      note = `<div style="font-size:10px;color:var(--red);margin:1px 0 0 54px;">🔒 ${status.reasons.map(x => esc(x.text)).join(' · ')}</div>`;
+    } else if (type === 'character' && ((r.requires?.attractions || []).length || (r.requires?.costumes || []).length)) {
+      const reqs = (r.requires.attractions || []).map(a => esc(a.name) + (a.ench_level > 0 ? ' ⚡L' + a.ench_level : ''))
+        .concat((r.requires.costumes || []).map(id => esc(id.replace(/^cos_/, '').replace('|', ' ')) + ' costume'));
+      note = `<div style="font-size:10px;color:var(--green);margin:1px 0 0 54px;">✓ ${reqs.join(' · ')}</div>`;
+    }
+    return `<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
+      <div style="display:flex;justify-content:space-between;align-items:center;${status.available ? '' : 'opacity:0.4;filter:grayscale(1);'}">
+        <div style="display:flex;align-items:center;gap:6px;min-width:0;">
+          <span style="font-size:10px;color:var(--muted);min-width:48px;flex-shrink:0;">${icon} ${chip}</span>
+          <div style="min-width:0;overflow:hidden;font-size:11px;font-weight:600;">${label}</div>
+        </div>
+        <span style="font-size:10px;color:var(--accent);flex-shrink:0;margin-left:8px;">⏱ ${esc(r.time)}</span>
+      </div>${note}
+    </div>`;
+  }).join('');
+}
+
+// ---- Attractions tab: token task helpers (UI) ----
+const _attrSearchCache = {};
+function attrTaskSearchText(name) {
+  if (!ATTR_TASKS) ATTR_TASKS = buildAttrTasks();
+  const key = normalizeKey(name);
+  if (_attrSearchCache[key] === undefined) {
+    _attrSearchCache[key] = (ATTR_TASKS[key] || [])
+      .map(t => [t.token, t.char || '', t.activity].join(' ')).join(' ').toLowerCase();
+  }
+  return _attrSearchCache[key];
+}
+
 // ============ ATTRACTIONS ============
-let attrFilter = loadFilterState('attr', 'all');
+// Filters: status (dropdown) + type (Regular/Elixir buttons). Old single 'attr' value is migrated.
+const _oldAttr = loadFilterState('attr', 'all');
+let attrStatus = loadFilterState('attrStatus', ['built', 'not-built', 'useful', 'enchant'].includes(_oldAttr) ? _oldAttr : 'all');
+let attrType = loadFilterState('attrType', ['regular', 'elixir'].includes(_oldAttr) ? _oldAttr : 'all');
+const attrOpen = new Set(); // ids of expanded attraction cards (session only)
 
 function loadAttractions() {
   if (!state.attractions) state.attractions = [];
@@ -1679,12 +1863,42 @@ function toggleAttr(id) {
   updateDashboard();
 }
 
-function setAttrFilter(f, btn) {
-  attrFilter = f;
-  saveFilterState('attr', f);
-  document.querySelectorAll('#tab-attractions .filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+// ============ ATTRACTIONS (merged with enchantments) ============
+function attrDomKey(id) { return String(id).replace(/[^a-zA-Z0-9]/g, '_'); }
+
+let _encByName = null;
+function getEnchantData(name) {
+  if (typeof DMK_ENCHANTMENTS === 'undefined' || !DMK_ENCHANTMENTS) return null;
+  if (!_encByName) _encByName = new Map(DMK_ENCHANTMENTS.map(e => [e.name, e]));
+  return _encByName.get(name) || null;
+}
+
+function setAttrType(f) {
+  attrType = f;
+  saveFilterState('attrType', f);
+  restoreFilterButtons('#tab-attractions', f);
   renderAttractions();
+}
+
+function toggleAttrCard(id) {
+  const sid = String(id);
+  const key = attrDomKey(sid);
+  const card = getEl('attrcard_' + key);
+  if (!card) return;
+  const open = card.classList.toggle('open');
+  if (open) {
+    attrOpen.add(sid);
+    const body = card.querySelector('.attr-body');
+    if (body && !body.innerHTML.trim()) {
+      const a = state.attractions.find(x => String(x.id) === sid);
+      if (a) {
+        const sum = typeof DMK_TOKEN_ACTIVITIES !== 'undefined' ? getAttractionTasks(a.name) : null;
+        body.innerHTML = attrBodyHtml(a, getEnchantData(a.name), sum);
+      }
+    }
+  } else attrOpen.delete(sid);
+  const cv = getEl('attrcv_' + key);
+  if (cv) cv.textContent = open ? '▲' : '▼';
 }
 
 let _lastAttrCollList = '';
@@ -1697,11 +1911,145 @@ function populateAttrCollFilter() {
   _lastAttrCollList = key;
   const cur = sel.value;
   sel.innerHTML = '<option value="">All Collections</option>' +
-    cols.map(c => `<option value="${c}" ${c === cur ? 'selected' : ''}>${c}</option>`).join('');
+    cols.map(c => `<option value="${esc(c)}" ${c === cur ? 'selected' : ''}>${esc(c)}</option>`).join('');
+}
+
+// ---- expanded body: enchant tracker + next cost + drops ----
+function attrEnchantHtml(a, enc) {
+  if (!enc) return '';
+  const lvlColors = ['', '#9ca3af', '#34d399', '#60a5fa', '#c084fc', '#fbbf24'];
+  const maxLevel = ENCHANT_COSTS.length;
+  const lvl = a.enchant_level || 0;
+  const isMaxed = lvl >= maxLevel;
+
+  const dots = Array.from({ length: maxLevel }, (_, i) => {
+    const n = i + 1;
+    const done = lvl >= n;
+    const col = BLUEPRINT_COLOR[ENCHANT_COSTS[i].blueprint];
+    if (!a.built) {
+      return `<span class="enc-dot locked" style="--c:${col}" title="Build this attraction first">${n}</span>`;
+    }
+    return `<span class="enc-dot${done ? ' done' : ''}" style="--c:${col}"
+      data-action="set-enchant-level" data-id="${esc(a.id)}" data-level="${done && lvl === n ? n - 1 : n}"
+      title="Level ${n}: ${ENCHANT_COSTS[i].blueprint} Blueprint">${n}</span>`;
+  }).join('');
+
+  const nextCost = a.built && !isMaxed ? ENCHANT_COSTS[lvl] : null;
+  let nextHtml;
+  if (!a.built) {
+    nextHtml = `<div class="attr-note">Build this attraction to start enchanting.</div>`;
+  } else if (nextCost) {
+    nextHtml = `<div>
+      <div class="attr-label">NEXT: LEVEL ${lvl + 1}</div>
+      <div class="attr-chips">
+        <span class="attr-chip">🔵 10 <span style="color:${BLUEPRINT_COLOR[nextCost.blueprint]};font-weight:700;">${nextCost.blueprint}</span> Blueprints</span>
+        <span class="attr-chip">🔶 ${nextCost.relics.toLocaleString()} ${esc(enc.relic || enc.collection)} Relics</span>
+        <span class="attr-chip">✨ ${nextCost.magic.toLocaleString()} Magic</span>
+        <span class="attr-chip">⏱ ${nextCost.time}</span>
+      </div>
+    </div>`;
+  } else {
+    nextHtml = `<div class="attr-note maxed">⭐ Fully enchanted</div>`;
+  }
+
+  const baseRow = enc.base_token
+    ? `<div class="attr-drop"><span class="attr-lv" style="color:#f59e0b;">Base</span><span class="attr-dname">${esc(enc.base_token)} Token</span><span class="attr-dmeta">always drops</span></div>`
+    : '';
+  const levelRows = enc.levels.filter(l => l.token).map(l => {
+    const dbl = l.token === 'Two Drop Chances';
+    const on = lvl >= l.level;
+    return `<div class="attr-drop${on ? '' : ' locked'}">
+      <span class="attr-lv" style="color:${lvlColors[l.level]};">L${l.level}</span>
+      <span class="attr-dname"${dbl ? ' style="color:var(--gold);font-weight:700;"' : ''}>${dbl ? '✦ Two Drop Chances' : esc(l.token) + ' Token'}</span>
+      <span class="attr-dmeta">+${l.cost} <span style="opacity:.6;">(${l.total} total)</span></span>
+      ${on ? '<span style="color:var(--green);font-size:10px;">✓</span>' : ''}
+    </div>`;
+  }).join('');
+
+  return `<div class="attr-section">
+    <div class="attr-label attr-label-row"><span>⚡ ENCHANTMENT</span><span>⏱ ${esc(enc.timing)} · Base ${enc.base_cost} elixir</span></div>
+    <div class="attr-dots-row">${dots}<span class="attr-lvl-count${isMaxed ? ' maxed' : ''}">${isMaxed ? '⭐ MAX' : lvl + '/' + maxLevel}</span></div>
+    ${nextHtml}
+    <div>
+      <div class="attr-label">TOKEN DROPS</div>
+      ${baseRow}${levelRows}
+    </div>
+  </div>`;
+}
+
+// ---- expanded body: token tasks ----
+function attrTasksBodyHtml(sum) {
+  if (!sum || !sum.total) return '';
+  const needTxt = sum.needed ? ` · <span style="color:var(--gold);font-weight:700;">${sum.needed} you need</span>` : '';
+  const groups = sum.groups.map(g => {
+    const gapBadge = g.gap > 0 ? `<span class="attr-need-badge">NEED ${g.gap}</span>` : '';
+    const rows = g.tasks.map(({ task, status }) => {
+      const who = task.kind === 'character' ? `${esc(task.char)}: ` : '';
+      const ench = task.enchRequired > 0 ? `<span style="font-size:9px;font-weight:800;color:#c084fc;margin-left:4px;">⚡L${task.enchRequired}</span>` : '';
+      const reasons = status.available ? ''
+        : `<div style="font-size:10px;color:var(--red);margin-top:1px;">🔒 ${status.reasons.map(r => esc(r.text)).join(' · ')}</div>`;
+      return `<div class="attr-task">
+        <div class="attr-task-row${status.available ? '' : ' blocked'}">
+          <span>${status.available ? '✅' : '○'} ${who}${esc(task.activity)}${ench}</span>
+          <span class="attr-dmeta">⏱ ${esc(task.time)}</span>
+        </div>${reasons}
+      </div>`;
+    }).join('');
+    return `<div style="margin-top:6px;">
+      <div style="font-size:11px;font-weight:700;${g.anyAvailable ? '' : 'opacity:.55;'}">🪙 ${esc(g.token)}${gapBadge}</div>
+      ${rows}
+    </div>`;
+  }).join('');
+  return `<div class="attr-section">
+    <div class="attr-label">🪙 TOKEN TASKS · <span style="color:var(--green);">${sum.available} available</span> of ${sum.total}${needTxt}</div>
+    ${groups}
+  </div>`;
+}
+
+function attrBodyHtml(a, enc, sum) {
+  return `${attrEnchantHtml(a, enc)}
+      ${attrTasksBodyHtml(sum)}
+      <div class="attr-foot">✨ Magic reward <b>${esc(a.rewardMagic)}</b></div>`;
+}
+
+function attrCardHtml(a, sum) {
+  const key = attrDomKey(a.id);
+  const open = attrOpen.has(String(a.id));
+  const enc = getEnchantData(a.name);
+  const lvl = a.enchant_level || 0;
+
+  const elixir = a.elixir ? `<span class="badge badge-teal">⚗️ Elixir</span>` : '';
+  const need = (sum?.groups || []).filter(g => g.gap > 0 && g.anyAvailable);
+  const needTxt = need.length
+    ? `<span class="attr-need">🪙 ${esc(need[0].token)} (need ${need[0].gap})${need.length > 1 ? ' +' + (need.length - 1) : ''}</span>`
+    : '';
+  const encTxt = enc ? `<span>⚡ ${lvl}/${ENCHANT_COSTS.length}</span>` : '';
+  const summary = [encTxt, needTxt].filter(Boolean).join('<span class="attr-sep">·</span>');
+
+  return `<div class="attr-card${a.built ? ' built' : ''}${open ? ' open' : ''}" id="attrcard_${key}">
+    <div class="attr-head" data-action="toggle-attr-card" data-id="${esc(a.id)}">
+      <div class="attr-row">
+        <div class="attr-title">
+          <div class="attr-name">${esc(a.name)}</div>
+          <div class="attr-sub">${collIcon(a.collection, 14)}${esc(a.collection)} ${elixir}</div>
+        </div>
+        <div class="attr-ctrl">
+          <button class="attr-built-btn${a.built ? ' on' : ''}" data-action="toggle-attr" data-id="${esc(a.id)}">${a.built ? '✓ Built' : 'Mark built'}</button>
+          <span class="attr-chev" id="attrcv_${key}">${open ? '▲' : '▼'}</span>
+        </div>
+      </div>
+      <div class="attr-row attr-meta">
+        <div>Size <b>${esc(a.size)}</b> · Collect <b>${esc(a.rewardTime)}</b></div>
+        <div class="attr-summary">${summary}</div>
+      </div>
+    </div>
+        <div class="attr-body">${open ? attrBodyHtml(a, enc, sum) : ''}</div>
+  </div>`;
 }
 
 function renderAttractions() {
   const grid = getEl('attr-grid');
+  if (!grid) return;
   const search = (getEl('attr-search-input')?.value || '').toLowerCase();
   const coll = getEl('attr-collection-filter')?.value || '';
   populateAttrCollFilter();
@@ -1711,86 +2059,52 @@ function renderAttractions() {
   const pct = total > 0 ? Math.round(built / total * 100) : 0;
   const pctLabel = getEl('attr-pct-label');
   if (pctLabel) pctLabel.textContent = `${built} / ${total} built (${pct}%)`;
-
   const progBar = getEl('attr-prog-bar');
   if (progBar) progBar.style.width = pct + '%';
 
+  const hasTaskData = typeof DMK_TOKEN_ACTIVITIES !== 'undefined';
+  const taskCtx = hasTaskData ? { gaps: getNeededTokenGaps() } : null; // computed once per render
+  const taskSum = {};
+  const sumFor = a => (a.id in taskSum) ? taskSum[a.id] : (taskSum[a.id] = hasTaskData ? getAttractionTasks(a.name, taskCtx) : null);
+
   let list = state.attractions;
-  if (search) list = list.filter(a => a.name.toLowerCase().includes(search) || a.collection.toLowerCase().includes(search));
+  if (search) list = list.filter(a => a.name.toLowerCase().includes(search) || a.collection.toLowerCase().includes(search) ||
+    (hasTaskData && attrTaskSearchText(a.name).includes(search)));
   if (coll) list = list.filter(a => a.collection === coll);
-  if (attrFilter === 'built') list = list.filter(a => a.built);
-  if (attrFilter === 'not-built') list = list.filter(a => !a.built);
-  if (attrFilter === 'regular') list = list.filter(a => !a.elixir);
-  if (attrFilter === 'elixir') list = list.filter(a => a.elixir);
+
+  if (attrType === 'regular') list = list.filter(a => !a.elixir);
+  if (attrType === 'elixir') list = list.filter(a => a.elixir);
+
+  if (attrStatus === 'built') list = list.filter(a => a.built);
+  if (attrStatus === 'not-built') list = list.filter(a => !a.built);
+  // available tasks that produce a token one of your characters still needs
+  if (attrStatus === 'useful') list = list.filter(a => (sumFor(a)?.needed || 0) > 0);
+  // needed tokens whose only blocker is the enchant level
+  if (attrStatus === 'enchant') list = list.filter(a => sumFor(a)?.groups.some(g => g.gap > 0 &&
+    g.tasks.some(t => t.status.reasons.length && t.status.reasons.every(r => r.code === 'enchant'))));
+
+  const countEl = getEl('attr-count');
+  if (countEl) countEl.textContent = list.length + ' attractions';
 
   if (!list.length) {
-    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">🏰</div><p>No attractions match this filter.</p></div>`;
+    grid.innerHTML = `<div class="empty-state"><div class="es-icon">🏰</div><p>No attractions match this filter.</p></div>`;
     return;
   }
 
-  if (grid) {
-    grid.innerHTML = list.map(a => {
-      const builtCls = a.built ? 'border-color:var(--green);' : '';
-      const builtBg = a.built ? 'background:rgba(57,232,124,0.06);' : '';
-      const elixirBadge = a.elixir
-        ? `<span class="badge badge-teal">⚗️ ELIXIR</span>`
-        : '';
-      const builtBadge = a.built
-        ? `<span class="badge badge-green">✓ BUILT</span>`
-        : '';
-      return `
-    <div class="item-card cv-auto" style="${builtBg}${builtCls}">
-      <div style="display:flex;align-items:flex-start;gap:10px;">
-        <span style="font-size:26px;line-height:1;">${a.emoji}</span>
-        <div style="flex:1;min-width:0;">
-          <div style="font-weight:800;font-size:13px;line-height:1.3;">${esc(a.name)}</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${collIcon(a.collection, 14)}${esc(a.collection)}</div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">
-            ${elixirBadge}${builtBadge}
-          </div>
-        </div>
+  const byColl = {};
+  list.forEach(a => { (byColl[a.collection] = byColl[a.collection] || []).push(a); });
+
+  grid.innerHTML = Object.keys(byColl).sort().map(col => {
+    const items = byColl[col];
+    const colBuilt = items.filter(a => a.built).length;
+    return `<div class="attr-group">
+      <div class="coll-header sticky">
+        <span>${collIcon(col, 20)}${esc(col)}</span>
+        <span class="coll-header-count">${colBuilt}/${items.length} built</span>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;font-size:11px;">
-        <div class="stat-cell">
-          <div class="stat-cell-label">Size</div>
-          <div class="stat-cell-value">${a.size}</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-cell-label">Collect</div>
-          <div class="stat-cell-value">${a.rewardTime}</div>
-        </div>
-        <div class="stat-cell">
-          <div class="stat-cell-label">✨ Magic</div>
-          <div class="stat-cell-value">${a.rewardMagic}</div>
-        </div>
-      </div>
-      <button class="card-action-btn ${a.built ? 'owned' : 'unowned'}" data-action="toggle-attr" data-id="${a.id}">
-        ${a.built ? '✓ Mark as Not Built' : '＋ Mark as Built'}
-      </button>
-      ${(() => {
-          const enc = DMK_ENCHANTMENTS ? DMK_ENCHANTMENTS.find(e => e.name === a.name) : null;
-          if (!enc) return '';
-          const lvlColors = ['', '#9ca3af', '#34d399', '#60a5fa', '#c084fc', '#fbbf24'];
-          const baseChip = enc.base_token
-            ? `<span style="display:inline-flex;align-items:center;gap:3px;background:var(--card2);border-radius:6px;padding:2px 6px;font-size:10px;">
-              <span style="color:#f59e0b;font-weight:700;">Base</span>
-              <span>${enc.base_token}</span>
-            </span>` : '';
-          const tokens = baseChip + enc.levels.filter(l => l.token).map(l => {
-            const isDouble = l.token === 'Two Drop Chances';
-            return `<span style="display:inline-flex;align-items:center;gap:3px;background:var(--card2);border-radius:6px;padding:2px 6px;font-size:10px;">
-            <span style="color:${lvlColors[l.level]};font-weight:700;">L${l.level}</span>
-            <span style="${isDouble ? 'color:var(--gold);font-weight:700;' : ''}">${isDouble ? '✦ 2x Drop' : l.token}</span>
-          </span>`;
-          }).join('');
-          return `<div style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px;">
-          <div style="font-size:10px;color:var(--muted);margin-bottom:5px;">⚡ ENCHANTMENT TOKENS <span style="opacity:0.6;">(${enc.timing})</span></div>
-          <div style="display:flex;flex-wrap:wrap;gap:4px;">${tokens}</div>
-        </div>`;
-        })()}
+      <div class="attr-cards">${items.map(a => attrCardHtml(a, sumFor(a))).join('')}</div>
     </div>`;
-    }).join('');
-  }
+  }).join('');
 }
 
 // ============ INIT ============
@@ -1824,11 +2138,20 @@ const PAGE_CONFIG = {
     init: () => {
       initPersistedSelect('attr-collection-filter', 'attrCollection');
       initInputChange('attr-collection-filter', 'change', renderAttractions);
+      const statusSel = getEl('attr-status');
+      if (statusSel) {
+        statusSel.value = attrStatus;
+        statusSel.addEventListener('change', () => {
+          attrStatus = statusSel.value;
+          saveFilterState('attrStatus', attrStatus);
+          renderAttractions();
+        });
+      }
       renderAttractions();
       initSearchClear('attr-search-input', renderAttractionsDebounced);
     },
-    restore: () => restoreFilterButtons('#tab-attractions', attrFilter),
-    filter: () => initFilterGroup('#tab-attractions .char-filters', setAttrFilter),
+    restore: () => restoreFilterButtons('#tab-attractions', attrType),
+    filter: () => initFilterGroup('#tab-attractions .attr-type-filters', setAttrType),
   },
   costumes: {
     init: () => {
@@ -1875,18 +2198,6 @@ const PAGE_CONFIG = {
     },
     restore: () => restoreFilterButtons('#tab-concessions', conOwnerFilter),
     filter: () => initFilterGroup('#tab-concessions .con-filters', filterConOwned),
-  },
-  enchantments: {
-    init: () => {
-      initEncCollFilter();
-      initPersistedSelect('enc-coll-filter', 'encCollection');
-      initInputChange('enc-coll-filter', 'change', renderEnchantmentsTab);
-      initInputChange('enc-sort', 'change', renderEnchantmentsTab);
-      renderEnchantmentsTab();
-      initSearchClear('enc-search', renderEnchantmentsTabDebounced);
-    },
-    restore: () => restoreFilterButtons('#tab-enchantments', encBuiltFilter),
-    filter: () => initFilterGroup('#tab-enchantments .enc-filters', filterEncBuilt),
   },
   campaign: {
     init: () => {
@@ -2195,167 +2506,15 @@ document.addEventListener('click', e => {
 });
 
 
-// ============ ENCHANTMENTS TAB ============
-
-
+// ============ ENCHANT LEVEL (UI lives in the merged Attractions card) ============
 function setEnchantLevel(id, level) {
   const a = state.attractions.find(x => x.id === id);
   if (!a || !a.built) return; // must be built first
   a.enchant_level = level;
   saveState();
-  renderEnchantmentsTab();
+  renderAttractions();
   updateDashboard();
 }
-
-function filterEncBuilt(f) {
-  encBuiltFilter = f;
-  saveFilterState('enc', f);
-  ['all', 'built', 'notbuilt'].forEach(k => {
-    const btn = getEl('enc-btn-' + k);
-    if (btn) btn.classList.toggle('active', k === f);
-  });
-  renderEnchantmentsTab();
-}
-
-function initEncCollFilter() {
-  const sel = getEl('enc-coll-filter');
-  if (!sel || sel.options.length > 1) return;
-  const colls = [...new Set(DMK_ENCHANTMENTS.map(e => e.collection))].sort();
-  colls.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; sel.appendChild(o); });
-}
-
-function renderEnchantmentsTab() {
-  const list = getEl('enc-list');
-  if (!list) return;
-  const search = (getEl('enc-search')?.value || '').toLowerCase();
-  const coll = getEl('enc-coll-filter')?.value || '';
-  const sort = getEl('enc-sort')?.value || 'name';
-  const builtNames = (state.attractions || []).filter(a => a.built).map(a => a.name);
-
-  let items = DMK_ENCHANTMENTS.filter(e => {
-    const isBuilt = builtNames.includes(e.name);
-    if (encBuiltFilter === 'built' && !isBuilt) return false;
-    if (encBuiltFilter === 'notbuilt' && isBuilt) return false;
-    if (coll && e.collection !== coll) return false;
-    if (search) {
-      const tokenNames = e.levels.map(l => (l.token || '').toLowerCase()).join(' ');
-      if (!e.name.toLowerCase().includes(search) && !tokenNames.includes(search) && !e.collection.toLowerCase().includes(search)) return false;
-    }
-    return true;
-  });
-
-  if (sort === 'collection') items.sort((a, b) => {
-    const builtDiff = (builtNames.includes(b.name) ? 1 : 0) - (builtNames.includes(a.name) ? 1 : 0);
-    return builtDiff || a.collection.localeCompare(b.collection) || a.name.localeCompare(b.name);
-  });
-  else if (sort === 'timing') items.sort((a, b) => {
-    const builtDiff = (builtNames.includes(b.name) ? 1 : 0) - (builtNames.includes(a.name) ? 1 : 0);
-    return builtDiff || a.timing.localeCompare(b.timing) || a.name.localeCompare(b.name);
-  });
-  else items.sort((a, b) => {
-    const builtDiff = (builtNames.includes(b.name) ? 1 : 0) - (builtNames.includes(a.name) ? 1 : 0);
-    return builtDiff || a.name.localeCompare(b.name);
-  });
-
-  const encCount = getEl('enc-count');
-  if (encCount) encCount.textContent = items.length + ' attractions';
-  const lvlColors = ['', '#9ca3af', '#34d399', '#60a5fa', '#c084fc', '#fbbf24'];
-  const timingColor = t => (!t ? 'var(--muted)' : (t.includes('60m') || t.includes('1h') || t.includes('2h')) ? '#34d399' : (t.includes('4h') || t.includes('6h')) ? '#60a5fa' : 'var(--muted)');
-
-  list.innerHTML = items.map(e => {
-    const isBuilt = builtNames.includes(e.name);
-    const attrState = state.attractions?.find(a => a.name === e.name);
-    const enchLevel = attrState?.enchant_level || 0;
-    const maxLevel = ENCHANT_COSTS.length;
-    const isMaxed = enchLevel >= maxLevel;
-
-    // Token drops table
-    const baseHtml = e.base_token
-      ? `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);">
-          <span style="font-size:10px;font-weight:700;color:#f59e0b;min-width:20px;">Base</span>
-          <span style="font-size:12px;flex:1;">${e.base_token} Token</span>
-          <span style="font-size:10px;color:var(--muted);">always drops</span>
-        </div>` : '';
-    const levelsHtml = baseHtml + e.levels.map(l => {
-      if (!l.token) return '';
-      const isDouble = l.token === 'Two Drop Chances';
-      const isUnlocked = enchLevel >= l.level;
-      return `<div style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border);opacity:${isUnlocked ? '1' : '0.35'};">
-        <span style="font-size:10px;font-weight:700;color:${lvlColors[l.level]};min-width:20px;">L${l.level}</span>
-        <span style="font-size:12px;flex:1;${isDouble ? 'color:var(--gold);font-weight:700;' : ''}">${isDouble ? '✦ Two Drop Chances' : l.token + ' Token'}</span>
-        <span style="font-size:10px;color:var(--muted);">+${l.cost} <span style="opacity:0.6;">(${l.total} total)</span></span>
-        ${isUnlocked ? '<span style="font-size:10px;color:var(--green);">✓</span>' : ''}
-      </div>`;
-    }).join('');
-
-    // Enchant level tracker
-    const dotRow = Array.from({ length: maxLevel }, (_, i) => {
-      const lvl = i + 1;
-      const done = enchLevel >= lvl;
-      const col = BLUEPRINT_COLOR[ENCHANT_COSTS[i].blueprint];
-      if (!isBuilt) {
-        return `<span style="width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-          font-size:9px;font-weight:800;border:2px solid var(--border);
-          background:transparent;color:var(--border);cursor:not-allowed;opacity:0.4;"
-          title="Build this attraction first">${lvl}</span>`;
-      }
-      return `<span style="width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-        font-size:9px;font-weight:800;cursor:pointer;border:2px solid ${col};
-        background:${done ? col : 'transparent'};color:${done ? '#fff' : col};"
-        data-action="set-enchant-level" data-id="${attrState?.id}" data-level="${done && enchLevel === lvl ? lvl - 1 : lvl}"
-        title="Level ${lvl}: ${ENCHANT_COSTS[i].blueprint} Blueprint">${lvl}</span>`;
-    }).join('');
-
-    // Next level cost panel — only show for built attractions
-    const nextCost = isBuilt && !isMaxed ? ENCHANT_COSTS[enchLevel] : null;
-    const nextCostHtml = !isBuilt
-      ? `<div style="margin-top:8px;padding:6px 10px;background:var(--card2);border-radius:8px;font-size:11px;color:var(--muted);">Build this attraction to start enchanting.</div>`
-      : nextCost ? `
-      <div style="margin-top:8px;padding:8px 10px;background:var(--card2);border-radius:8px;font-size:11px;">
-        <div style="font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0.05em;margin-bottom:5px;">NEXT: LEVEL ${enchLevel + 1}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <span style="background:var(--card);border-radius:6px;padding:2px 8px;">
-            🔵 10 <span style="color:${BLUEPRINT_COLOR[nextCost.blueprint]};font-weight:700;">${nextCost.blueprint}</span> Blueprints
-          </span>
-          <span style="background:var(--card);border-radius:6px;padding:2px 8px;">
-            🔶 ${nextCost.relics.toLocaleString()} ${e.relic || e.collection} Relics
-          </span>
-          <span style="background:var(--card);border-radius:6px;padding:2px 8px;">
-            ✨ ${nextCost.magic.toLocaleString()} Magic
-          </span>
-          <span style="background:var(--card);border-radius:6px;padding:2px 8px;">
-            ⏱ ${nextCost.time}
-          </span>
-        </div>
-      </div>` : `<div style="margin-top:8px;padding:6px 10px;background:rgba(57,232,124,0.08);border-radius:8px;font-size:11px;color:var(--green);font-weight:700;">⭐ Fully Enchanted</div>`;
-
-    return `<div class="card cv-auto" style="padding:12px 14px;border-color:${isBuilt ? (enchLevel > 0 ? 'var(--green)' : 'var(--accent)') : 'var(--border)'};">
-      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <div>
-          <div style="font-size:13px;font-weight:700;">${isBuilt ? '✅' : '○'} ${esc(e.name)}</div>
-          <div style="font-size:11px;color:var(--muted);margin-top:2px;">${collIcon(e.collection, 13)} ${esc(e.collection)}</div>
-        </div>
-        <div style="text-align:right;flex-shrink:0;">
-          <div style="font-size:12px;font-weight:700;color:${timingColor(e.timing)};">⏱ ${e.timing}</div>
-          <div class="text-xs text-muted">Base: ${e.base_cost} elixir</div>
-        </div>
-      </div>
-
-      <!-- Enchant level tracker -->
-      <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:8px;">
-        <span style="font-size:10px;font-weight:700;color:var(--muted);flex-shrink:0;">ENCHANT</span>
-        <div style="display:flex;gap:4px;">${dotRow}</div>
-        <span style="font-size:11px;color:${isMaxed ? 'var(--green)' : 'var(--muted)'};margin-left:auto;">${isMaxed ? '⭐ MAX' : enchLevel + '/' + maxLevel}</span>
-      </div>
-
-      ${nextCostHtml}
-
-      <!-- Token drops -->
-      <div style="border-top:1px solid var(--border);padding-top:6px;margin-top:8px;">${levelsHtml}</div>
-    </div>`;
-  }).join('');
-}
-
 
 // ============ TOKEN TRACKER ============
 
@@ -2786,18 +2945,7 @@ function tokenHasSources(token) {
 }
 
 function buildTokenSourcesHtml(token) {
-  const actRows = (DMK_TOKEN_ACTIVITIES[token] || []).map(s =>
-    `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
-      <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-        <span style="font-size:10px;color:var(--muted);min-width:48px;flex-shrink:0;">${s.char_level}</span>
-        <div style="min-width:0;overflow:hidden;">
-          <span style="font-size:11px;font-weight:600;">${s.char}</span>
-          <span style="font-size:10px;color:var(--muted);"> · ${s.activity}</span>
-        </div>
-      </div>
-      <span style="font-size:10px;color:var(--accent);flex-shrink:0;margin-left:8px;">⏱ ${s.time}</span>
-    </div>`
-  ).join('');
+  const actRows = tokenSourceRowsHtml(DMK_TOKEN_ACTIVITIES[token] || [], token);
   const enchRows = getTokenSources(token).slice(0, 3).map(s =>
     `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04);">
       <div style="display:flex;align-items:center;gap:6px;">
@@ -2837,6 +2985,7 @@ document.addEventListener('click', e => {
     if (action === 'toggle-token-expand') { toggleTokExpand(itemId); return; }
     if (action === 'set-enchant-level' && itemId && level !== null) { setEnchantLevel(itemId, level); return; }
     if (action === 'toggle-attr' && itemId) { toggleAttr(itemId); return; }
+    if (action === 'toggle-attr-card' && itemId) { toggleAttrCard(itemId); return; }
     if (action === 'toggle-costume' && itemId) { toggleCostume(itemId); return; }
     if (action === 'toggle-pin-quest' && arcId && questId) { togglePinQuest(arcId, questId); return; }
     if (action === 'complete-active-quest' && arcId && questId) { completeActiveQuest(arcId, questId); return; }
